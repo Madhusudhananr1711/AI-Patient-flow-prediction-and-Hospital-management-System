@@ -1,0 +1,2693 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 65536 bytes. Error detail: Failed to commit metaspace.
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (virtualSpaceNode.cpp:113), pid=10284, tid=14720
+#
+# JRE version: OpenJDK Runtime Environment Temurin-21.0.10+7 (21.0.10+7) (build 21.0.10+7-LTS)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (21.0.10+7-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, parallel gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: --add-modules=ALL-SYSTEM --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/sun.nio.fs=ALL-UNNAMED -Declipse.application=org.eclipse.jdt.ls.core.id1 -Dosgi.bundles.defaultStartLevel=4 -Declipse.product=org.eclipse.jdt.ls.core.product -Djava.import.generatesMetadataFilesAtProjectRoot=false -DDetectVMInstallationsJob.disabled=true -Dfile.encoding=utf8 -XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx2G -Xms100m -Xlog:disable -javaagent:c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\lombok\lombok-1.18.39-4050.jar c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\server\plugins\org.eclipse.equinox.launcher_1.7.100.v20251111-0406.jar -configuration c:\Users\acer\AppData\Roaming\Code\User\globalStorage\redhat.java\1.54.0\config_ss_win -data c:\Users\acer\AppData\Roaming\Code\User\workspaceStorage\3a7fb9dffcb7d6f61749801a2e61fa6d\redhat.java\ss_ws --pipe=\\.\pipe\lsp-5396383e59687aa5f2be41d4feace630-sock
+
+Host: Intel(R) Core(TM) i3-N305, 8 cores, 7G,  Windows 11 , 64 bit Build 26100 (10.0.26100.8328)
+Time: Sun Jun 14 13:26:46 2026 India Standard Time elapsed time: 2.160627 seconds (0d 0h 0m 2s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000028a68df23e0):  JavaThread "Start Level: Equinox Container: a5c3c4b8-63e0-484a-aafa-2344e27fa391" daemon [_thread_in_vm, id=14720, stack(0x000000e44db00000,0x000000e44dc00000) (1024K)]
+
+Stack: [0x000000e44db00000,0x000000e44dc00000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x6d7a39]
+V  [jvm.dll+0x8b4b26]
+V  [jvm.dll+0x8b70de]
+V  [jvm.dll+0x8b77c3]
+V  [jvm.dll+0x284346]
+V  [jvm.dll+0x8b086e]
+V  [jvm.dll+0x679444]
+V  [jvm.dll+0x1e82bb]
+V  [jvm.dll+0x1e807e]
+V  [jvm.dll+0x67bd42]
+V  [jvm.dll+0x67bb72]
+V  [jvm.dll+0x679e1e]
+V  [jvm.dll+0x281217]
+V  [jvm.dll+0x72dd4f]
+V  [jvm.dll+0x72e88f]
+V  [jvm.dll+0x3cc641]
+V  [jvm.dll+0x3cb417]
+V  [jvm.dll+0x3cb3b8]
+V  [jvm.dll+0x3dce7a]
+C  0x0000028a564d9274
+
+The last pc belongs to new (printed below).
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  org.eclipse.core.resources.ResourcesPlugin$WorkspaceInitCustomizer.addingService(Lorg/osgi/framework/ServiceReference;)Lorg/eclipse/core/internal/resources/Workspace;+30
+j  org.eclipse.core.resources.ResourcesPlugin$WorkspaceInitCustomizer.addingService(Lorg/osgi/framework/ServiceReference;)Ljava/lang/Object;+5
+j  org.osgi.util.tracker.ServiceTracker$Tracked.customizerAdding(Lorg/osgi/framework/ServiceReference;Lorg/osgi/framework/ServiceEvent;)Ljava/lang/Object;+8
+j  org.osgi.util.tracker.ServiceTracker$Tracked.customizerAdding(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;+9
+j  org.osgi.util.tracker.AbstractTracked.trackAdding(Ljava/lang/Object;Ljava/lang/Object;)V+8
+j  org.osgi.util.tracker.AbstractTracked.trackInitial()V+90
+j  org.osgi.util.tracker.ServiceTracker.open(Z)V+198
+j  org.osgi.util.tracker.ServiceTracker.open()V+2
+j  org.eclipse.core.resources.ResourcesPlugin.start(Lorg/osgi/framework/BundleContext;)V+106
+j  org.eclipse.osgi.internal.framework.BundleContextImpl$2.run()Ljava/lang/Void;+23
+j  org.eclipse.osgi.internal.framework.BundleContextImpl$2.run()Ljava/lang/Object;+1
+J 1152 c1 java.security.AccessController.executePrivileged(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object; java.base@21.0.10 (65 bytes) @ 0x0000028a4f164d44 [0x0000028a4f164be0+0x0000000000000164]
+j  java.security.AccessController.doPrivileged(Ljava/security/PrivilegedExceptionAction;)Ljava/lang/Object;+9 java.base@21.0.10
+j  org.eclipse.osgi.internal.framework.BundleContextImpl.startActivator(Lorg/osgi/framework/BundleActivator;)V+9
+j  org.eclipse.osgi.internal.framework.BundleContextImpl.start()V+141
+j  org.eclipse.osgi.internal.framework.EquinoxBundle.startWorker0()V+35
+j  org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.startWorker()V+4
+j  org.eclipse.osgi.container.Module.doStart([Lorg/eclipse/osgi/container/Module$StartOptions;)Lorg/eclipse/osgi/container/ModuleContainerAdaptor$ModuleEvent;+200
+j  org.eclipse.osgi.container.Module.start([Lorg/eclipse/osgi/container/Module$StartOptions;)V+460
+j  org.eclipse.osgi.framework.util.SecureAction.start(Lorg/eclipse/osgi/container/Module;[Lorg/eclipse/osgi/container/Module$StartOptions;)V+8
+J 1953 c1 org.eclipse.osgi.internal.hooks.EclipseLazyStarter.postFindLocalClass(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V (394 bytes) @ 0x0000028a4f30ce94 [0x0000028a4f30bec0+0x0000000000000fd4]
+J 2083 c1 org.eclipse.osgi.internal.loader.classpath.ClasspathManager.findLocalClass(Ljava/lang/String;)Ljava/lang/Class; (210 bytes) @ 0x0000028a4f354274 [0x0000028a4f353260+0x0000000000001014]
+J 1951 c1 org.eclipse.osgi.internal.loader.BundleLoader.findLocalClass(Ljava/lang/String;)Ljava/lang/Class; (159 bytes) @ 0x0000028a4f3096d4 [0x0000028a4f308ae0+0x0000000000000bf4]
+J 1858 c1 org.eclipse.osgi.internal.loader.BundleLoader.findClass0(Ljava/lang/String;ZZ)Ljava/lang/Class; (490 bytes) @ 0x0000028a4f2d7094 [0x0000028a4f2d3ee0+0x00000000000031b4]
+J 1857 c1 org.eclipse.osgi.internal.loader.BundleLoader.findClass(Ljava/lang/String;)Ljava/lang/Class; (8 bytes) @ 0x0000028a4f2d34cc [0x0000028a4f2d3440+0x000000000000008c]
+J 1903 c1 org.eclipse.osgi.internal.loader.ModuleClassLoader.loadClass(Ljava/lang/String;Z)Ljava/lang/Class; (36 bytes) @ 0x0000028a4f2ea94c [0x0000028a4f2ea720+0x000000000000022c]
+J 1004 c1 java.lang.ClassLoader.loadClass(Ljava/lang/String;)Ljava/lang/Class; java.base@21.0.10 (7 bytes) @ 0x0000028a4f11d254 [0x0000028a4f11d140+0x0000000000000114]
+v  ~StubRoutines::call_stub 0x0000028a564c100d
+j  java.lang.Class.getDeclaredConstructors0(Z)[Ljava/lang/reflect/Constructor;+0 java.base@21.0.10
+j  java.lang.Class.privateGetDeclaredConstructors(Z)[Ljava/lang/reflect/Constructor;+52 java.base@21.0.10
+j  java.lang.Class.getConstructor0([Ljava/lang/Class;I)Ljava/lang/reflect/Constructor;+14 java.base@21.0.10
+j  java.lang.Class.getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;+24 java.base@21.0.10
+j  org.eclipse.osgi.internal.framework.BundleContextImpl.loadBundleActivator()Lorg/osgi/framework/BundleActivator;+105
+j  org.eclipse.osgi.internal.framework.BundleContextImpl.start()V+18
+j  org.eclipse.osgi.internal.framework.EquinoxBundle.startWorker0()V+35
+j  org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.startWorker()V+4
+j  org.eclipse.osgi.container.Module.doStart([Lorg/eclipse/osgi/container/Module$StartOptions;)Lorg/eclipse/osgi/container/ModuleContainerAdaptor$ModuleEvent;+200
+j  org.eclipse.osgi.container.Module.start([Lorg/eclipse/osgi/container/Module$StartOptions;)V+460
+j  org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run()V+83
+j  org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(Ljava/lang/Runnable;)V+1
+j  org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ILjava/util/List;Z)V+193
+j  org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V+19
+j  org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(Lorg/eclipse/osgi/container/Module;I[Lorg/osgi/framework/FrameworkListener;)V+358
+j  org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(Lorg/eclipse/osgi/container/Module;[Lorg/osgi/framework/FrameworkListener;ILjava/lang/Integer;)V+32
+j  org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)V+15
+j  org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(Ljava/util/Set;Lorg/eclipse/osgi/framework/eventmgr/EventDispatcher;ILjava/lang/Object;)V+48
+j  org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run()V+26
+v  ~StubRoutines::call_stub 0x0000028a564c100d
+new  187 new  [0x0000028a564d90e0, 0x0000028a564d92e8]  520 bytes
+[MachCode]
+  0x0000028a564d90e0: 4883 ec08 | c5fa 1104 | 24eb 1f48 | 83ec 10c5 | fb11 0424 | eb14 4883 | ec10 4889 | 0424 48c7 
+  0x0000028a564d9100: 4424 0800 | 0000 00eb | 0150 410f | b755 010f | cac1 ea10 | 488b 4de8 | 488b 4908 | 488b 4908 
+  0x0000028a564d9120: 488b 4108 | 807c 1004 | 070f 85d3 | 0000 0066 | 8b54 d148 | 488b 4928 | 488b 4cd1 | 0851 80b9 
+  0x0000028a564d9140: 3101 0000 | 040f 85b6 | 0000 008b | 5108 f6c2 | 010f 85aa | 0000 0049 | 8b87 b801 | 0000 488d 
+  0x0000028a564d9160: 1c10 493b | 9fc8 0100 | 000f 8792 | 0000 0049 | 899f b801 | 0000 4883 | ea10 0f84 | 0f00 0000 
+  0x0000028a564d9180: 33c9 c1ea | 0348 894c | d008 48ff | ca75 f648 | c700 0100 | 0000 5933 | f689 700c | 49ba 0000 
+  0x0000028a564d91a0: 0000 8a02 | 0000 492b | ca89 4808 | 49ba c75c | 4fa9 fa7f | 0000 4180 | 3a00 0f84 | 3c00 0000 
+  0x0000028a564d91c0: 5048 8bc8 | 4883 ec20 | 40f6 c40f | 0f84 1900 | 0000 4883 | ec08 48b8 | 90e1 f8a8 | fa7f 0000 
+  0x0000028a564d91e0: ffd0 4883 | c408 e90c | 0000 0048 | b890 e1f8 | a8fa 7f00 | 00ff d048 | 83c4 2058 | e9cb 0000 
+  0x0000028a564d9200: 0059 488b | 55e8 488b | 5208 488b | 5208 450f | b745 0141 | 0fc8 41c1 | e810 e805 | 0000 00e9 
+  0x0000028a564d9220: a800 0000 | 488d 4424 | 084c 896d | c049 8bcf | c5f8 7749 | 89af b003 | 0000 4989 | 87a0 0300 
+  0x0000028a564d9240: 0048 83ec | 2040 f6c4 | 0f0f 8419 | 0000 0048 | 83ec 0848 | b8f0 cdc2 | a8fa 7f00 | 00ff d048 
+  0x0000028a564d9260: 83c4 08e9 | 0c00 0000 | 48b8 f0cd | c2a8 fa7f | 0000 ffd0 | 4883 c420 | 49c7 87a0 | 0300 0000 
+  0x0000028a564d9280: 0000 0049 | c787 b003 | 0000 0000 | 0000 49c7 | 87a8 0300 | 0000 0000 | 00c5 f877 | 4983 7f08 
+  0x0000028a564d92a0: 000f 8405 | 0000 00e9 | 547c feff | 498b 87f8 | 0300 0049 | c787 f803 | 0000 0000 | 0000 4c8b 
+  0x0000028a564d92c0: 6dc0 4c8b | 75c8 4e8d | 74f5 00c3 | 410f b65d | 0349 83c5 | 0349 ba10 | 2552 a9fa | 7f00 0041 
+  0x0000028a564d92e0: ff24 da0f | 1f44 0000 
+[/MachCode]
+
+Compiled method (c1) 2182 1152       3       java.security.AccessController::executePrivileged (65 bytes)
+ total in heap  [0x0000028a4f164a10,0x0000028a4f165000] = 1520
+ relocation     [0x0000028a4f164b70,0x0000028a4f164bd8] = 104
+ main code      [0x0000028a4f164be0,0x0000028a4f164e88] = 680
+ stub code      [0x0000028a4f164e88,0x0000028a4f164ee0] = 88
+ metadata       [0x0000028a4f164ee0,0x0000028a4f164ef0] = 16
+ scopes data    [0x0000028a4f164ef0,0x0000028a4f164f68] = 120
+ scopes pcs     [0x0000028a4f164f68,0x0000028a4f164fe8] = 128
+ dependencies   [0x0000028a4f164fe8,0x0000028a4f164ff0] = 8
+ nul chk table  [0x0000028a4f164ff0,0x0000028a4f165000] = 16
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Verified Entry Point]
+  # {method} {0x0000028a00470d48} 'executePrivileged' '(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object;' in 'java/security/AccessController'
+  # parm0:    rdx:rdx   = 'java/security/PrivilegedExceptionAction'
+  # parm1:    r8:r8     = 'java/security/AccessControlContext'
+  # parm2:    r9:r9     = 'java/lang/Class'
+  #           [sp+0x50]  (sp of caller)
+  0x0000028a4f164be0: 8984 2400 | 80ff ff55 | 4883 ec40 | 4181 7f20 | 0100 0000 
+
+  0x0000028a4f164bf4: ;   {runtime_call StubRoutines (final stubs)}
+  0x0000028a4f164bf4: 7405 e8e5 | 3d39 074c | 8944 2430 
+
+  0x0000028a4f164c00: ;   {metadata(method data for {method} {0x0000028a00470d48} 'executePrivileged' '(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object;' in 'java/security/AccessController')}
+  0x0000028a4f164c00: 48be a89d | 3164 8a02 | 0000 8bbe | cc00 0000 | 83c7 0289 | becc 0000 | 0081 e7fe | 0700 0085 
+  0x0000028a4f164c20: ff0f 84bf | 0100 004d 
+
+  0x0000028a4f164c28: ;   {metadata(method data for {method} {0x0000028a00470d48} 'executePrivileged' '(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object;' in 'java/security/AccessController')}
+  0x0000028a4f164c28: 85c0 48be | a89d 3164 | 8a02 0000 | 48c7 c710 | 0100 0074 | 0748 c7c7 | 2001 0000 | 488b 1c3e 
+  0x0000028a4f164c48: 488d 5b01 | 4889 1c3e | 4c89 4c24 | 2848 8954 | 2420 0f84 | 2400 0000 
+
+  0x0000028a4f164c60: ;   {metadata(method data for {method} {0x0000028a00470d48} 'executePrivileged' '(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object;' in 'java/security/AccessController')}
+  0x0000028a4f164c60: 48be a89d | 3164 8a02 | 0000 4883 | 8630 0100 | 0001 498b 
+
+  0x0000028a4f164c74: ;   {static_call}
+  0x0000028a4f164c74: d066 90e8 
+
+  0x0000028a4f164c78: ; ImmutableOopMap {[32]=Oop [40]=Oop [48]=Oop }
+                      ;*invokestatic ensureMaterializedForStackWalk {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.security.AccessController::executePrivileged@5
+  0x0000028a4f164c78: 64ff 9607 
+
+  0x0000028a4f164c7c: ;   {other}
+  0x0000028a4f164c7c: 0f1f 8400 | 6c02 0000 
+
+  0x0000028a4f164c84: ;   {metadata(method data for {method} {0x0000028a00470d48} 'executePrivileged' '(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object;' in 'java/security/AccessController')}
+  0x0000028a4f164c84: 48ba a89d | 3164 8a02 | 0000 ff82 | 4001 0000 | 488b 5424 | 2048 3b02 
+
+  0x0000028a4f164c9c: ;   {metadata(method data for {method} {0x0000028a00470d48} 'executePrivileged' '(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object;' in 'java/security/AccessController')}
+  0x0000028a4f164c9c: 488b f248 | bfa8 9d31 | 648a 0200 | 008b 7608 | 49ba 0000 | 0000 8a02 | 0000 4903 | f248 3bb7 
+  0x0000028a4f164cbc: b001 0000 | 750d 4883 | 87b8 0100 | 0001 e960 | 0000 0048 | 3bb7 c001 | 0000 750d | 4883 87c8 
+  0x0000028a4f164cdc: 0100 0001 | e94a 0000 | 0048 83bf | b001 0000 | 0075 1748 | 89b7 b001 | 0000 48c7 | 87b8 0100 
+  0x0000028a4f164cfc: 0001 0000 | 00e9 2900 | 0000 4883 | bfc0 0100 | 0000 7517 | 4889 b7c0 | 0100 0048 | c787 c801 
+  0x0000028a4f164d1c: 0000 0100 | 0000 e908 | 0000 0048 | 8387 a001 | 0000 0166 | 0f1f 4400 | 0048 b8a0 | 948c 688a 
+  0x0000028a4f164d3c: ;   {virtual_call}
+  0x0000028a4f164d3c: 0200 00e8 
+
+  0x0000028a4f164d40: ; ImmutableOopMap {[40]=Oop [48]=Oop }
+                      ;*invokeinterface run {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.security.AccessController::executePrivileged@29
+  0x0000028a4f164d40: 9c45 4607 
+
+  0x0000028a4f164d44: ;   {other}
+  0x0000028a4f164d44: 0f1f 8400 | 3403 0001 
+
+  0x0000028a4f164d4c: ;   {metadata(method data for {method} {0x0000028a00470d48} 'executePrivileged' '(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object;' in 'java/security/AccessController')}
+  0x0000028a4f164d4c: 48be a89d | 3164 8a02 | 0000 ff86 | d801 0000 | 4c8b 4c24 
+
+  0x0000028a4f164d60: ;   {metadata(method data for {method} {0x0000028a00470d48} 'executePrivileged' '(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object;' in 'java/security/AccessController')}
+  0x0000028a4f164d60: 2848 bea8 | 9d31 648a | 0200 0048 | 8386 3802 
+
+  0x0000028a4f164d70: ;   {metadata(method data for {method} {0x0000028a0003dbd0} 'reachabilityFence' '(Ljava/lang/Object;)V' in 'java/lang/ref/Reference')}
+  0x0000028a4f164d70: 0000 0148 | bec0 f005 | 648a 0200 | 008b becc | 0000 0083 | c702 89be | cc00 0000 | 81e7 feff 
+  0x0000028a4f164d90: 1f00 85ff | 0f84 7200 
+
+  0x0000028a4f164d98: ;   {metadata(method data for {method} {0x0000028a00470d48} 'executePrivileged' '(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object;' in 'java/security/AccessController')}
+  0x0000028a4f164d98: 0000 48be | a89d 3164 | 8a02 0000 | 4883 8648 | 0200 0001 
+
+  0x0000028a4f164dac: ;   {metadata(method data for {method} {0x0000028a0003dbd0} 'reachabilityFence' '(Ljava/lang/Object;)V' in 'java/lang/ref/Reference')}
+  0x0000028a4f164dac: 48be c0f0 | 0564 8a02 | 0000 8bbe | cc00 0000 | 83c7 0289 | becc 0000 | 0081 e7fe | ff1f 0085 
+  0x0000028a4f164dcc: ff0f 845a | 0000 0048 | 83c4 405d 
+
+  0x0000028a4f164dd8: ;   {poll_return}
+  0x0000028a4f164dd8: 493b a750 | 0400 000f | 8766 0000 
+
+  0x0000028a4f164de4: ;   {metadata({method} {0x0000028a00470d48} 'executePrivileged' '(Ljava/security/PrivilegedExceptionAction;Ljava/security/AccessControlContext;Ljava/lang/Class;)Ljava/lang/Object;' in 'java/security/AccessController')}
+  0x0000028a4f164de4: 00c3 49ba | 400d 4700 | 8a02 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x0000028a4f164dfc: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f164dfc: ffe8 fef5 
+
+  0x0000028a4f164e00: ; ImmutableOopMap {rdx=Oop r8=Oop r9=Oop [48]=Oop }
+                      ;*synchronization entry
+                      ; - java.security.AccessController::executePrivileged@-1
+  0x0000028a4f164e00: 4507 e920 
+
+  0x0000028a4f164e04: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f164e04: feff ffe8 
+
+  0x0000028a4f164e08: ; ImmutableOopMap {rdx=Oop [40]=Oop [48]=Oop }
+                      ;*invokeinterface run {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.security.AccessController::executePrivileged@29
+  0x0000028a4f164e08: f489 4507 
+
+  0x0000028a4f164e0c: ;   {metadata({method} {0x0000028a0003dbd0} 'reachabilityFence' '(Ljava/lang/Object;)V' in 'java/lang/ref/Reference')}
+  0x0000028a4f164e0c: 49ba c8db | 0300 8a02 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x0000028a4f164e20: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f164e20: ffff ffe8 
+
+  0x0000028a4f164e24: ; ImmutableOopMap {rax=Oop r9=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.ref.Reference::reachabilityFence@-1
+                      ; - java.security.AccessController::executePrivileged@56
+  0x0000028a4f164e24: d8f5 4507 | e96d ffff 
+
+  0x0000028a4f164e2c: ;   {metadata({method} {0x0000028a0003dbd0} 'reachabilityFence' '(Ljava/lang/Object;)V' in 'java/lang/ref/Reference')}
+  0x0000028a4f164e2c: ff49 bac8 | db03 008a | 0200 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x0000028a4f164e44: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f164e44: e8b7 f545 
+
+  0x0000028a4f164e48: ; ImmutableOopMap {rax=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.ref.Reference::reachabilityFence@-1
+                      ; - java.security.AccessController::executePrivileged@60
+                      ;   {internal_word}
+  0x0000028a4f164e48: 07eb 8849 | bad8 4d16 | 4f8a 0200 | 004d 8997 | 6804 0000 
+
+  0x0000028a4f164e5c: ;   {runtime_call SafepointBlob}
+  0x0000028a4f164e5c: e99f fc3a | 0749 8b87 | 0005 0000 | 49c7 8700 | 0500 0000 | 0000 0049 | c787 0805 | 0000 0000 
+  0x0000028a4f164e7c: 0000 4883 
+
+  0x0000028a4f164e80: ;   {runtime_call unwind_exception Runtime1 stub}
+  0x0000028a4f164e80: c440 5de9 | 787a 4507 
+[Stub Code]
+  0x0000028a4f164e88: ;   {no_reloc}
+  0x0000028a4f164e88: 0f1f 4400 
+
+  0x0000028a4f164e8c: ;   {static_stub}
+  0x0000028a4f164e8c: 0048 bb00 | 0000 0000 
+
+  0x0000028a4f164e94: ;   {runtime_call nmethod}
+  0x0000028a4f164e94: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f164e9c: ;   {static_stub}
+  0x0000028a4f164e9c: 48bb c00b | 4700 8a02 
+
+  0x0000028a4f164ea4: ;   {runtime_call I2C/C2I adapters}
+  0x0000028a4f164ea4: 0000 e938 
+
+  0x0000028a4f164ea8: ;   {runtime_call handle_exception_from_callee Runtime1 stub}
+  0x0000028a4f164ea8: 8d3a 07e8 | 50b9 4507 
+
+  0x0000028a4f164eb0: ;   {external_word}
+  0x0000028a4f164eb0: 48b9 4053 | 25a9 fa7f | 0000 4883 
+
+  0x0000028a4f164ebc: ;   {runtime_call}
+  0x0000028a4f164ebc: e4f0 48b8 | b0c3 e7a8 | fa7f 0000 
+
+  0x0000028a4f164ec8: ;   {section_word}
+  0x0000028a4f164ec8: ffd0 f449 | bacb 4e16 | 4f8a 0200 
+
+  0x0000028a4f164ed4: ;   {runtime_call DeoptimizationBlob}
+  0x0000028a4f164ed4: 0041 52e9 | c4ee 3a07 | f4f4 f4f4 
+[/MachCode]
+
+
+Compiled method (c1) 2194 1953   !   3       org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass (394 bytes)
+ total in heap  [0x0000028a4f30b990,0x0000028a4f30fe38] = 17576
+ relocation     [0x0000028a4f30baf0,0x0000028a4f30bea8] = 952
+ main code      [0x0000028a4f30bec0,0x0000028a4f30eac0] = 11264
+ stub code      [0x0000028a4f30eac0,0x0000028a4f30ec78] = 440
+ oops           [0x0000028a4f30ec78,0x0000028a4f30ec88] = 16
+ metadata       [0x0000028a4f30ec88,0x0000028a4f30ed70] = 232
+ scopes data    [0x0000028a4f30ed70,0x0000028a4f30f598] = 2088
+ scopes pcs     [0x0000028a4f30f598,0x0000028a4f30fc48] = 1712
+ dependencies   [0x0000028a4f30fc48,0x0000028a4f30fc88] = 64
+ handler table  [0x0000028a4f30fc88,0x0000028a4f30fce8] = 96
+ nul chk table  [0x0000028a4f30fce8,0x0000028a4f30fe38] = 336
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter'
+  # this:     rdx:rdx   = 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter'
+  # parm0:    r8:r8     = 'java/lang/String'
+  # parm1:    r9:r9     = 'java/lang/Class'
+  # parm2:    rdi:rdi   = 'org/eclipse/osgi/internal/loader/classpath/ClasspathManager'
+  #           [sp+0x160]  (sp of caller)
+  0x0000028a4f30bec0: 448b 5208 | 49bb 0000 | 0000 8a02 | 0000 4d03 | d34c 3bd0 
+
+  0x0000028a4f30bed4: ;   {runtime_call ic_miss_stub}
+  0x0000028a4f30bed4: 0f85 a625 | 2007 660f | 1f44 0000 
+[Verified Entry Point]
+  0x0000028a4f30bee0: 8984 2400 | 80ff ff55 | 4881 ec50 | 0100 0090 | 4181 7f20 | 0100 0000 
+
+  0x0000028a4f30bef8: ;   {runtime_call StubRoutines (final stubs)}
+  0x0000028a4f30bef8: 7405 e8e1 | ca1e 0748 | 8994 24a0 | 0000 004c | 8984 2498 | 0000 004c | 898c 24a8 
+
+  0x0000028a4f30bf14: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30bf14: 0000 0048 | be78 cd9f | 648a 0200 | 008b 9ecc | 0000 0083 | c302 899e | cc00 0000 | 81e3 fe07 
+  0x0000028a4f30bf34: 0000 85db | 0f84 6d25 | 0000 8b72 | 0c48 3b06 
+
+  0x0000028a4f30bf44: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30bf44: 488b fe48 | bb78 cd9f | 648a 0200 | 008b 7f08 | 49ba 0000 | 0000 8a02 | 0000 4903 | fa48 3bbb 
+  0x0000028a4f30bf64: 2001 0000 | 750d 4883 | 8328 0100 | 0001 e960 | 0000 0048 | 3bbb 3001 | 0000 750d | 4883 8338 
+  0x0000028a4f30bf84: 0100 0001 | e94a 0000 | 0048 83bb | 2001 0000 | 0075 1748 | 89bb 2001 | 0000 48c7 | 8328 0100 
+  0x0000028a4f30bfa4: 0001 0000 | 00e9 2900 | 0000 4883 | bb30 0100 | 0000 7517 | 4889 bb30 | 0100 0048 | c783 3801 
+  0x0000028a4f30bfc4: 0000 0100 | 0000 e908 | 0000 0048 | 8383 1001 | 0000 0148 | 8bd6 6666 | 9048 b858 | 0912 008a 
+  0x0000028a4f30bfe4: ;   {virtual_call}
+  0x0000028a4f30bfe4: 0200 00e8 
+
+  0x0000028a4f30bfe8: ; ImmutableOopMap {[152]=Oop [160]=Oop [168]=Oop }
+                      ;*invokevirtual get {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@4 (line 95)
+  0x0000028a4f30bfe8: 548e faff 
+
+  0x0000028a4f30bfec: ;   {other}
+  0x0000028a4f30bfec: 0f1f 8400 | 5c06 0000 | 4c8b 8424 | 9800 0000 
+
+  0x0000028a4f30bffc: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30bffc: 493b c048 | ba78 cd9f | 648a 0200 | 0048 c7c6 | 5801 0000 | 7507 48c7 | c648 0100 | 0048 8b3c 
+  0x0000028a4f30c01c: 3248 8d7f | 0148 893c | 320f 8527 | 2100 0048 | 8b94 24a0 | 0000 008b | 720c 483b | 0648 8bfe 
+  0x0000028a4f30c03c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c03c: 48bb 78cd | 9f64 8a02 | 0000 8b7f | 0849 ba00 | 0000 008a | 0200 0049 | 03fa 483b | bb78 0100 
+  0x0000028a4f30c05c: 0075 0d48 | 8383 8001 | 0000 01e9 | 6000 0000 | 483b bb88 | 0100 0075 | 0d48 8383 | 9001 0000 
+  0x0000028a4f30c07c: 01e9 4a00 | 0000 4883 | bb78 0100 | 0000 7517 | 4889 bb78 | 0100 0048 | c783 8001 | 0000 0100 
+  0x0000028a4f30c09c: 0000 e929 | 0000 0048 | 83bb 8801 | 0000 0075 | 1748 89bb | 8801 0000 | 48c7 8390 | 0100 0001 
+  0x0000028a4f30c0bc: 0000 00e9 | 0800 0000 | 4883 8368 | 0100 0001 
+
+  0x0000028a4f30c0cc: ;   {oop(nullptr)}
+  0x0000028a4f30c0cc: 49b8 0000 | 0000 0000 | 0000 488b | d60f 1f40 | 0048 b858 | 0912 008a 
+
+  0x0000028a4f30c0e4: ;   {virtual_call}
+  0x0000028a4f30c0e4: 0200 00e8 
+
+  0x0000028a4f30c0e8: ; ImmutableOopMap {[152]=Oop [160]=Oop [168]=Oop }
+                      ;*invokevirtual set {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@17 (line 97)
+  0x0000028a4f30c0e8: f48f fdff 
+
+  0x0000028a4f30c0ec: ;   {other}
+  0x0000028a4f30c0ec: 0f1f 8400 | 5c07 0001 | 488b 9424 | a000 0000 | 8b72 1048 | 3b06 488b 
+
+  0x0000028a4f30c104: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c104: fe48 bb78 | cd9f 648a | 0200 008b | 7f08 49ba | 0000 0000 | 8a02 0000 | 4903 fa48 | 3bbb b001 
+  0x0000028a4f30c124: 0000 750d | 4883 83b8 | 0100 0001 | e960 0000 | 0048 3bbb | c001 0000 | 750d 4883 | 83c8 0100 
+  0x0000028a4f30c144: 0001 e94a | 0000 0048 | 83bb b001 | 0000 0075 | 1748 89bb | b001 0000 | 48c7 83b8 | 0100 0001 
+  0x0000028a4f30c164: 0000 00e9 | 2900 0000 | 4883 bbc0 | 0100 0000 | 7517 4889 | bbc0 0100 | 0048 c783 | c801 0000 
+  0x0000028a4f30c184: 0100 0000 | e908 0000 | 0048 8383 | a001 0000 | 0148 8bd6 | 0f1f 4400 | 0048 b858 | 0912 008a 
+  0x0000028a4f30c1a4: ;   {virtual_call}
+  0x0000028a4f30c1a4: 0200 00e8 
+
+  0x0000028a4f30c1a8: ; ImmutableOopMap {[152]=Oop [160]=Oop [168]=Oop }
+                      ;*invokevirtual get {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@24 (line 98)
+  0x0000028a4f30c1a8: 948c faff 
+
+  0x0000028a4f30c1ac: ;   {other}
+  0x0000028a4f30c1ac: 0f1f 8400 | 1c08 0002 | 4885 c075 
+
+  0x0000028a4f30c1b8: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c1b8: 1648 bf78 | cd9f 648a | 0200 0080 | 8fd1 0100 | 0001 e9e7 
+
+  0x0000028a4f30c1cc: ;   {metadata('java/util/Deque')}
+  0x0000028a4f30c1cc: 0000 0048 | bbf8 321d | 008a 0200 | 008b 7808 | 49ba 0000 | 0000 8a02 | 0000 4903 | fa48 3b5f 
+  0x0000028a4f30c1ec: 200f 841a | 0000 0048 | 3bfb 0f84 | 1100 0000 
+
+  0x0000028a4f30c1fc: ;   {runtime_call slow_subtype_check Runtime1 stub}
+  0x0000028a4f30c1fc: 5753 e8fd | 572b 075f | 5f85 ff0f | 848d 0000 
+
+  0x0000028a4f30c20c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c20c: 0048 bf78 | cd9f 648a | 0200 008b | 5808 49ba | 0000 0000 | 8a02 0000 | 4903 da48 | 3b9f e801 
+  0x0000028a4f30c22c: 0000 750d | 4883 87f0 | 0100 0001 | e979 0000 | 0048 3b9f | f801 0000 | 750d 4883 | 8700 0200 
+  0x0000028a4f30c24c: 0001 e963 | 0000 0048 | 83bf e801 | 0000 0075 | 1748 899f | e801 0000 | 48c7 87f0 | 0100 0001 
+  0x0000028a4f30c26c: 0000 00e9 | 4200 0000 | 4883 bff8 | 0100 0000 | 7517 4889 | 9ff8 0100 | 0048 c787 | 0002 0000 
+  0x0000028a4f30c28c: 0100 0000 | e921 0000 | 00e9 1c00 
+
+  0x0000028a4f30c298: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c298: 0000 48bf | 78cd 9f64 | 8a02 0000 | 4883 afd8 | 0100 0001 | e92a 2200 | 00e9 0000 | 0000 488b 
+  0x0000028a4f30c2b8: f048 89b4 | 24b0 0000 | 0048 85f6 
+
+  0x0000028a4f30c2c4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c2c4: 48ba 78cd | 9f64 8a02 | 0000 48c7 | c710 0200 | 0074 0748 | c7c7 2002 | 0000 488b | 1c3a 488d 
+  0x0000028a4f30c2e4: 5b01 4889 | 1c3a 0f84 | 4c1e 0000 
+
+  0x0000028a4f30c2f0: ; implicit exception: dispatches to 0x0000028a4f30e4e4
+  0x0000028a4f30c2f0: 483b 0648 
+
+  0x0000028a4f30c2f4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c2f4: 8bd6 48bf | 78cd 9f64 | 8a02 0000 | 8b52 0849 | ba00 0000 | 008a 0200 | 0049 03d2 | 483b 9740 
+  0x0000028a4f30c314: 0200 0075 | 0d48 8387 | 4802 0000 | 01e9 6000 | 0000 483b | 9750 0200 | 0075 0d48 | 8387 5802 
+  0x0000028a4f30c334: 0000 01e9 | 4a00 0000 | 4883 bf40 | 0200 0000 | 7517 4889 | 9740 0200 | 0048 c787 | 4802 0000 
+  0x0000028a4f30c354: 0100 0000 | e929 0000 | 0048 83bf | 5002 0000 | 0075 1748 | 8997 5002 | 0000 48c7 | 8758 0200 
+  0x0000028a4f30c374: 0001 0000 | 00e9 0800 | 0000 4883 | 8730 0200 | 0001 488b | d60f 1f40 | 0048 b8ff | ffff ffff 
+  0x0000028a4f30c394: ;   {virtual_call}
+  0x0000028a4f30c394: ffff ffe8 
+
+  0x0000028a4f30c398: ; ImmutableOopMap {[152]=Oop [160]=Oop [168]=Oop [176]=Oop }
+                      ;*invokeinterface isEmpty {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@39 (line 99)
+  0x0000028a4f30c398: 0402 2007 
+
+  0x0000028a4f30c39c: ;   {other}
+  0x0000028a4f30c39c: 0f1f 8400 | 0c0a 0003 
+
+  0x0000028a4f30c3a4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c3a4: 85c0 48ba | 78cd 9f64 | 8a02 0000 | 48c7 c678 | 0200 0075 | 0748 c7c6 | 6802 0000 | 488b 3c32 
+  0x0000028a4f30c3c4: 488d 7f01 | 4889 3c32 | 0f85 6a1d | 0000 488b | b424 b000 
+
+  0x0000028a4f30c3d8: ;   {metadata('java/util/ArrayList')}
+  0x0000028a4f30c3d8: 0000 48ba | d089 0b00 | 8a02 0000 | 488b de49 | 8b87 b801 | 0000 488d | 7818 493b | bfc8 0100 
+  0x0000028a4f30c3f8: 000f 87ea | 2000 0049 | 89bf b801 | 0000 48c7 | 0001 0000 | 0048 8bca | 49ba 0000 | 0000 8a02 
+  0x0000028a4f30c418: 0000 492b | ca89 4808 | 4833 c989 | 480c 4833 | c948 8948 | 104c 8bc0 
+
+  0x0000028a4f30c430: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c430: 48ba 78cd | 9f64 8a02 | 0000 4883 | 8288 0200 | 0001 4c8b | c348 8bd0 | 4889 8424 | b800 0000 
+  0x0000028a4f30c450: 0f1f 8000 
+
+  0x0000028a4f30c454: ;   {optimized virtual_call}
+  0x0000028a4f30c454: 0000 00e8 
+
+  0x0000028a4f30c458: ; ImmutableOopMap {[152]=Oop [160]=Oop [168]=Oop [176]=Oop [184]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@54 (line 103)
+  0x0000028a4f30c458: d527 0000 
+
+  0x0000028a4f30c45c: ;   {other}
+  0x0000028a4f30c45c: 0f1f 8400 | cc0a 0004 | 488b b424 | b000 0000 
+
+  0x0000028a4f30c46c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c46c: 48ba 78cd | 9f64 8a02 | 0000 8b76 | 0849 ba00 | 0000 008a | 0200 0049 | 03f2 483b | b2a8 0200 
+  0x0000028a4f30c48c: 0075 0d48 | 8382 b002 | 0000 01e9 | 6000 0000 | 483b b2b8 | 0200 0075 | 0d48 8382 | c002 0000 
+  0x0000028a4f30c4ac: 01e9 4a00 | 0000 4883 | baa8 0200 | 0000 7517 | 4889 b2a8 | 0200 0048 | c782 b002 | 0000 0100 
+  0x0000028a4f30c4cc: 0000 e929 | 0000 0048 | 83ba b802 | 0000 0075 | 1748 89b2 | b802 0000 | 48c7 82c0 | 0200 0001 
+  0x0000028a4f30c4ec: 0000 00e9 | 0800 0000 | 4883 8298 | 0200 0001 | 488b 9424 | b000 0000 | 9048 b8ff | ffff ffff 
+  0x0000028a4f30c50c: ;   {virtual_call}
+  0x0000028a4f30c50c: ffff ffe8 
+
+  0x0000028a4f30c510: ; ImmutableOopMap {[152]=Oop [160]=Oop [168]=Oop [184]=Oop }
+                      ;*invokeinterface clear {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@61 (line 104)
+  0x0000028a4f30c510: ccf8 1f07 
+
+  0x0000028a4f30c514: ;   {other}
+  0x0000028a4f30c514: 0f1f 8400 | 840b 0005 | 4c8b 8c24 | a800 0000 
+
+  0x0000028a4f30c524: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c524: 4d85 c948 | ba78 cd9f | 648a 0200 | 0048 c7c6 | e002 0000 | 7407 48c7 | c6d0 0200 | 0048 8b3c 
+  0x0000028a4f30c544: 3248 8d7f | 0148 893c | 320f 84d3 | 1b00 0048 | 8b9c 24b8 | 0000 0048 
+
+  0x0000028a4f30c55c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c55c: 8bc3 48ba | 78cd 9f64 | 8a02 0000 
+
+  0x0000028a4f30c568: ;   {metadata('java/util/ArrayList')}
+  0x0000028a4f30c568: 49ba d089 | 0b00 8a02 | 0000 4c89 | 9200 0300 | 0048 8382 | 0803 0000 
+
+  0x0000028a4f30c580: ;   {metadata(method data for {method} {0x0000028a000ba318} 'iterator' '()Ljava/util/Iterator;' in 'java/util/ArrayList')}
+  0x0000028a4f30c580: 0148 bac8 | d90a 648a | 0200 008b | b2cc 0000 | 0083 c602 | 89b2 cc00 | 0000 81e6 | feff 1f00 
+  0x0000028a4f30c5a0: 85f6 0f84 | 4e1f 0000 
+
+  0x0000028a4f30c5a8: ;   {metadata('java/util/ArrayList$Itr')}
+  0x0000028a4f30c5a8: 48ba 182c | 1800 8a02 | 0000 498b | 87b8 0100 | 0048 8d78 | 2049 3bbf | c801 0000 | 0f87 4d1f 
+  0x0000028a4f30c5c8: 0000 4989 | bfb8 0100 | 0048 c700 | 0100 0000 | 488b ca49 | ba00 0000 | 008a 0200 | 0049 2bca 
+  0x0000028a4f30c5e8: 8948 0848 | 33c9 8948 | 0c48 33c9 | 4889 4810 | 4889 4818 | 4889 8424 | c000 0000 
+
+  0x0000028a4f30c604: ;   {metadata(method data for {method} {0x0000028a000ba318} 'iterator' '()Ljava/util/Iterator;' in 'java/util/ArrayList')}
+  0x0000028a4f30c604: 488b d048 | bec8 d90a | 648a 0200 | 0048 8386 | 1001 0000 
+
+  0x0000028a4f30c618: ;   {metadata(method data for {method} {0x0000028a001832e8} '<init>' '(Ljava/util/ArrayList;)V' in 'java/util/ArrayList$Itr')}
+  0x0000028a4f30c618: 0148 ba10 | db0a 648a | 0200 008b | b2cc 0000 | 0083 c602 | 89b2 cc00 | 0000 81e6 | feff 1f00 
+  0x0000028a4f30c638: 85f6 0f84 | e41e 0000 | 4c8b d344 | 8950 1848 | 8d10 48c1 | ea09 48be | 0000 334b | 8a02 0000 
+  0x0000028a4f30c658: c604 3200 
+
+  0x0000028a4f30c65c: ;   {metadata(method data for {method} {0x0000028a001832e8} '<init>' '(Ljava/util/ArrayList;)V' in 'java/util/ArrayList$Itr')}
+  0x0000028a4f30c65c: 488b d048 | be10 db0a | 648a 0200 | 0048 8386 | 1001 0000 
+
+  0x0000028a4f30c670: ;   {metadata(method data for {method} {0x0000028a00474dc0} '<init>' '()V' in 'java/lang/Object')}
+  0x0000028a4f30c670: 0148 ba90 | 6700 648a | 0200 008b | b2cc 0000 | 0083 c602 | 89b2 cc00 | 0000 81e6 | feff 1f00 
+  0x0000028a4f30c690: 85f6 0f84 | ad1e 0000 | c740 10ff | ffff ff8b | 530c 8950 
+
+  0x0000028a4f30c6a4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c6a4: 1448 ba78 | cd9f 648a | 0200 00ff | 8228 0300 | 0066 6690 
+
+  0x0000028a4f30c6b8: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c6b8: 488b f048 | bf78 cd9f | 648a 0200 | 008b 7608 | 49ba 0000 | 0000 8a02 | 0000 4903 | f248 3bb7 
+  0x0000028a4f30c6d8: 900b 0000 | 750d 4883 | 8798 0b00 | 0001 e960 | 0000 0048 | 3bb7 a00b | 0000 750d | 4883 87a8 
+  0x0000028a4f30c6f8: 0b00 0001 | e94a 0000 | 0048 83bf | 900b 0000 | 0075 1748 | 89b7 900b | 0000 48c7 | 8798 0b00 
+  0x0000028a4f30c718: 0001 0000 | 00e9 2900 | 0000 4883 | bfa0 0b00 | 0000 7517 | 4889 b7a0 | 0b00 0048 | c787 a80b 
+  0x0000028a4f30c738: 0000 0100 | 0000 e908 | 0000 0048 | 8387 800b 
+
+  0x0000028a4f30c748: ;   {metadata(method data for {method} {0x0000028a00183238} 'hasNext' '()Z' in 'java/util/ArrayList$Itr')}
+  0x0000028a4f30c748: 0000 0148 | be20 250a | 648a 0200 | 008b becc | 0000 0083 | c702 89be | cc00 0000 | 81e7 feff 
+  0x0000028a4f30c768: 1f00 85ff | 0f84 f41d | 0000 8b70 | 0c8b 7818 
+
+  0x0000028a4f30c778: ; implicit exception: dispatches to 0x0000028a4f30e587
+  0x0000028a4f30c778: 8b7f 103b 
+
+  0x0000028a4f30c77c: ;   {metadata(method data for {method} {0x0000028a00183238} 'hasNext' '()Z' in 'java/util/ArrayList$Itr')}
+  0x0000028a4f30c77c: f748 be20 | 250a 648a | 0200 0048 | c7c7 1001 | 0000 7407 | 48c7 c720 | 0100 0048 | 8b1c 3e48 
+  0x0000028a4f30c79c: 8d5b 0148 | 891c 3e0f | 841a 0000 
+
+  0x0000028a4f30c7a8: ;   {metadata(method data for {method} {0x0000028a00183238} 'hasNext' '()Z' in 'java/util/ArrayList$Itr')}
+  0x0000028a4f30c7a8: 0048 be20 | 250a 648a | 0200 00ff | 8630 0100 | 00be 0100 | 0000 e905 | 0000 00be | 0000 0000 
+  0x0000028a4f30c7c8: 83e6 0185 | f6bf 0200 | 0000 7505 | bf00 0000 
+
+  0x0000028a4f30c7d8: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c7d8: 0048 bb78 | cd9f 648a | 0200 008b | 8bd0 0000 | 0003 cf89 | 8bd0 0000 | 0085 ff75 | 05b9 0200 
+  0x0000028a4f30c7f8: 0000 81e1 | fe3f 0000 | 85c9 0f84 | 841d 0000 | 4d8b 9758 
+
+  0x0000028a4f30c80c: ; ImmutableOopMap {rax=Oop [152]=Oop [160]=Oop [192]=Oop }
+                      ;*ifne {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@390 (line 107)
+                      ;   {poll}
+  0x0000028a4f30c80c: 0400 0041 | 8502 85f6 
+
+  0x0000028a4f30c814: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c814: 48be 78cd | 9f64 8a02 | 0000 48c7 | c7c8 0b00 | 0074 0748 | c7c7 b80b | 0000 488b | 1c3e 488d 
+  0x0000028a4f30c834: 5b01 4889 | 1c3e 0f84 | d018 0000 
+
+  0x0000028a4f30c840: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c840: 488b f048 | bf78 cd9f | 648a 0200 | 008b 7608 | 49ba 0000 | 0000 8a02 | 0000 4903 | f248 3bb7 
+  0x0000028a4f30c860: 5003 0000 | 750d 4883 | 8758 0300 | 0001 e960 | 0000 0048 | 3bb7 6003 | 0000 750d | 4883 8768 
+  0x0000028a4f30c880: 0300 0001 | e94a 0000 | 0048 83bf | 5003 0000 | 0075 1748 | 89b7 5003 | 0000 48c7 | 8758 0300 
+  0x0000028a4f30c8a0: 0001 0000 | 00e9 2900 | 0000 4883 | bf60 0300 | 0000 7517 | 4889 b760 | 0300 0048 | c787 6803 
+  0x0000028a4f30c8c0: 0000 0100 | 0000 e908 | 0000 0048 | 8387 4003 | 0000 0148 
+
+  0x0000028a4f30c8d4: ;   {optimized virtual_call}
+  0x0000028a4f30c8d4: 8bd0 90e8 
+
+  0x0000028a4f30c8d8: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop }
+                      ;*invokeinterface next {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@85 (line 107)
+  0x0000028a4f30c8d8: e479 7807 
+
+  0x0000028a4f30c8dc: ;   {other}
+  0x0000028a4f30c8dc: 0f1f 8400 | 4c0f 0007 | 4885 c075 
+
+  0x0000028a4f30c8e8: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c8e8: 1648 ba78 | cd9f 648a | 0200 0080 | 8a71 0300 | 0001 e9cd 
+
+  0x0000028a4f30c8fc: ;   {metadata('org/eclipse/osgi/internal/loader/classpath/ClasspathManager')}
+  0x0000028a4f30c8fc: 0000 0048 | bf20 b10b | 018a 0200 | 0044 8b40 | 0849 ba00 | 0000 008a | 0200 004d | 03c2 493b 
+  0x0000028a4f30c91c: f80f 858d 
+
+  0x0000028a4f30c920: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c920: 0000 0048 | ba78 cd9f | 648a 0200 | 008b 7808 | 49ba 0000 | 0000 8a02 | 0000 4903 | fa48 3bba 
+  0x0000028a4f30c940: 8803 0000 | 750d 4883 | 8290 0300 | 0001 e979 | 0000 0048 | 3bba 9803 | 0000 750d | 4883 82a0 
+  0x0000028a4f30c960: 0300 0001 | e963 0000 | 0048 83ba | 8803 0000 | 0075 1748 | 89ba 8803 | 0000 48c7 | 8290 0300 
+  0x0000028a4f30c980: 0001 0000 | 00e9 4200 | 0000 4883 | ba98 0300 | 0000 7517 | 4889 ba98 | 0300 0048 | c782 a003 
+  0x0000028a4f30c9a0: 0000 0100 | 0000 e921 | 0000 00e9 | 1c00 0000 
+
+  0x0000028a4f30c9b0: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c9b0: 48ba 78cd | 9f64 8a02 | 0000 4883 | aa78 0300 | 0001 e9e6 | 1b00 00e9 | 0000 0000 | 488b f048 
+  0x0000028a4f30c9d0: 89b4 24c8 | 0000 0048 | 8b94 24a0 | 0000 008b | 7a14 483b | 074c 8bc7 
+
+  0x0000028a4f30c9e8: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30c9e8: 48bb 78cd | 9f64 8a02 | 0000 458b | 4008 49ba | 0000 0000 | 8a02 0000 | 4d03 c24c | 3b83 c003 
+  0x0000028a4f30ca08: 0000 750d | 4883 83c8 | 0300 0001 | e960 0000 | 004c 3b83 | d003 0000 | 750d 4883 | 83d8 0300 
+  0x0000028a4f30ca28: 0001 e94a | 0000 0048 | 83bb c003 | 0000 0075 | 174c 8983 | c003 0000 | 48c7 83c8 | 0300 0001 
+  0x0000028a4f30ca48: 0000 00e9 | 2900 0000 | 4883 bbd0 | 0300 0000 | 7517 4c89 | 83d0 0300 | 0048 c783 | d803 0000 
+  0x0000028a4f30ca68: 0100 0000 | e908 0000 | 0048 8383 | b003 0000 | 014c 8bc6 | 488b d766 | 0f1f 4400 | 0048 b8ff 
+  0x0000028a4f30ca88: ffff ffff 
+
+  0x0000028a4f30ca8c: ;   {virtual_call}
+  0x0000028a4f30ca8c: ffff ffe8 
+
+  0x0000028a4f30ca90: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*invokeinterface get {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@101 (line 108)
+  0x0000028a4f30ca90: 8cf3 1f07 
+
+  0x0000028a4f30ca94: ;   {other}
+  0x0000028a4f30ca94: 0f1f 8400 | 0411 0008 
+
+  0x0000028a4f30ca9c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30ca9c: 4885 c048 | be78 cd9f | 648a 0200 | 0048 c7c7 | e803 0000 | 7407 48c7 | c7f8 0300 | 0048 8b1c 
+  0x0000028a4f30cabc: 3e48 8d5b | 0148 891c | 3e0f 846e | 0000 0048 | 8b94 24a0 | 0000 008b | 7218 483b | 0648 8bfe 
+  0x0000028a4f30cadc: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cadc: 48bb 78cd | 9f64 8a02 
+
+  0x0000028a4f30cae4: ;   {metadata('org/eclipse/osgi/internal/framework/EquinoxContainer')}
+  0x0000028a4f30cae4: 0000 49ba | 00b0 0801 | 8a02 0000 | 4c89 9318 | 0400 0048 | 8383 2004 | 0000 018b | 7614 0fbe 
+  0x0000028a4f30cb04: 7623 85f6 
+
+  0x0000028a4f30cb08: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cb08: 48be 78cd | 9f64 8a02 | 0000 48c7 | c740 0400 | 0074 0748 | c7c7 5004 | 0000 488b | 1c3e 488d 
+  0x0000028a4f30cb28: 5b01 4889 | 1c3e 0f84 | dd0f 0000 | e9d0 1600 
+
+  0x0000028a4f30cb38: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cb38: 0048 bf78 | cd9f 648a | 0200 0048 | 8387 d004 
+
+  0x0000028a4f30cb48: ;   {runtime_call}
+  0x0000028a4f30cb48: 0000 0148 | b8d0 26f2 | a8fa 7f00 
+
+  0x0000028a4f30cb54: ;   {other}
+  0x0000028a4f30cb54: 00ff d00f | 1f84 0000 | 0000 0048 | 8984 24d8 | 0000 0048 | 8bb4 24c8 | 0000 0048 | 3b06 488b 
+  0x0000028a4f30cb74: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cb74: de48 ba78 | cd9f 648a 
+
+  0x0000028a4f30cb7c: ;   {metadata('org/eclipse/osgi/internal/loader/classpath/ClasspathManager')}
+  0x0000028a4f30cb7c: 0200 0049 | ba20 b10b | 018a 0200 | 004c 8992 | f004 0000 | 4883 82f8 | 0400 0001 | 8b5e 0c48 
+  0x0000028a4f30cb9c: 3b03 488b 
+
+  0x0000028a4f30cba0: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cba0: d348 bf78 | cd9f 648a | 0200 0048 | 8387 1805 
+
+  0x0000028a4f30cbb0: ;   {metadata(method data for {method} {0x0000028a6456b628} 'getRevision' '()Lorg/eclipse/osgi/container/ModuleRevision;' in 'org/eclipse/osgi/storage/BundleInfo$Generation')}
+  0x0000028a4f30cbb0: 0000 0148 | ba00 407a | 648a 0200 | 008b bacc | 0000 0083 | c702 89ba | cc00 0000 | 81e7 feff 
+  0x0000028a4f30cbd0: 1f00 85ff | 0f84 f519 | 0000 8b53 | 2048 8dbc | 2438 0100 | 0048 8957 | 0848 8b02 | 4883 c801 
+  0x0000028a4f30cbf0: 4889 07f0 | 480f b13a | 0f84 1200 | 0000 482b | c448 2507 | f0ff ff48 | 8907 0f85 | e519 0000 
+  0x0000028a4f30cc10: 49ff 8750 | 0500 008b | 5b34 488d | 8424 3801 | 0000 488b | 1048 85d2 | 0f84 0f00 | 0000 488b 
+  0x0000028a4f30cc30: 7808 f048 | 0fb1 170f | 85cb 1900 | 0049 ff8f | 5005 0000 
+
+  0x0000028a4f30cc44: ; implicit exception: dispatches to 0x0000028a4f30e61e
+  0x0000028a4f30cc44: 483b 0348 
+
+  0x0000028a4f30cc48: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cc48: 8bd3 48bf | 78cd 9f64 | 8a02 0000 | 4883 8750 | 0500 0001 | 8b5b 2048 | 3b03 488b 
+
+  0x0000028a4f30cc64: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cc64: d348 bf78 | cd9f 648a | 0200 0048 | 8387 8805 | 0000 0144 | 8b6b 14bb | 0100 0000 
+
+  0x0000028a4f30cc80: ;   {metadata('org/eclipse/osgi/container/Module$StartOptions'[])}
+  0x0000028a4f30cc80: 48ba d04f | 1101 8a02 | 0000 4863 | db48 8bfb | 4881 fbff | ffff 000f | 878b 1900 | 0048 c7c6 
+  0x0000028a4f30cca0: 1700 0000 | 488d 349e | 4883 e6f8 | 498b 87b8 | 0100 0048 | 8d34 3049 | 3bb7 c801 | 0000 0f87 
+  0x0000028a4f30ccc0: 6419 0000 | 4989 b7b8 | 0100 0048 | 2bf0 48c7 | 0001 0000 | 0048 8bca | 49ba 0000 | 0000 8a02 
+  0x0000028a4f30cce0: 0000 492b | ca89 4808 | 8958 0c48 | 83ee 1048 | 85f6 0f84 | 1100 0000 | 4833 db48 | c1ee 0348 
+  0x0000028a4f30cd00: 895c f008 | 48ff ce75 
+
+  0x0000028a4f30cd08: ;   {oop(a 'org/eclipse/osgi/container/Module$StartOptions'{0x00000000d764e4d0})}
+  0x0000028a4f30cd08: f649 b8d0 | e464 d700 | 0000 004d | 85c0 7516 
+
+  0x0000028a4f30cd18: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cd18: 48ba 78cd | 9f64 8a02 | 0000 808a | b905 0000 | 01e9 ff00 | 0000 448b | 4808 49ba | 0000 0000 
+  0x0000028a4f30cd38: 8a02 0000 | 4d03 ca41 | 8b50 0849 | ba00 0000 | 008a 0200 | 0049 03d2 | 4d8b 89e0 | 0000 0049 
+  0x0000028a4f30cd58: 3bd1 0f84 | 2b00 0000 | 418b 7114 | 4c3b 0c32 | 0f84 1d00 | 0000 83fe | 200f 859f | 0000 0052 
+  0x0000028a4f30cd78: ;   {runtime_call slow_subtype_check Runtime1 stub}
+  0x0000028a4f30cd78: 4151 e881 | 4c2b 075a | 4159 4585 | c90f 848b 
+
+  0x0000028a4f30cd88: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cd88: 0000 0048 | ba78 cd9f | 648a 0200 | 0045 8b48 | 0849 ba00 | 0000 008a | 0200 004d | 03ca 4c3b 
+  0x0000028a4f30cda8: 8ad0 0500 | 0075 0d48 | 8382 d805 | 0000 01e9 | 7100 0000 | 4c3b 8ae0 | 0500 0075 | 0d48 8382 
+  0x0000028a4f30cdc8: e805 0000 | 01e9 5b00 | 0000 4883 | bad0 0500 | 0000 7517 | 4c89 8ad0 | 0500 0048 | c782 d805 
+  0x0000028a4f30cde8: 0000 0100 | 0000 e93a | 0000 0048 | 83ba e005 | 0000 0075 | 174c 898a | e005 0000 | 48c7 82e8 
+  0x0000028a4f30ce08: 0500 0001 | 0000 00e9 | 1900 0000 
+
+  0x0000028a4f30ce14: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30ce14: eb17 48ba | 78cd 9f64 | 8a02 0000 | 4883 aac0 | 0500 0001 | e90a 1800 | 004c 8d48 | 104d 8bd0 
+  0x0000028a4f30ce34: 4589 114d | 8d01 49c1 | e809 49b9 | 0000 334b | 8a02 0000 | 43c6 0408 
+
+  0x0000028a4f30ce4c: ;   {oop(a 'org/eclipse/osgi/framework/util/SecureAction'{0x000000008008d660})}
+  0x0000028a4f30ce4c: 0048 ba60 | d608 8000 | 0000 004c 
+
+  0x0000028a4f30ce58: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30ce58: 8bc2 49b9 | 78cd 9f64 | 8a02 0000 
+
+  0x0000028a4f30ce64: ;   {metadata('org/eclipse/osgi/framework/util/SecureAction')}
+  0x0000028a4f30ce64: 49ba 70bb | 0801 8a02 | 0000 4d89 | 9108 0600 | 0049 8381 | 1006 0000 | 014d 8bc5 | 4c8b c84c 
+  0x0000028a4f30ce84: 89ac 24d0 | 0000 000f 
+
+  0x0000028a4f30ce8c: ;   {optimized virtual_call}
+  0x0000028a4f30ce8c: 1f40 00e8 
+
+  0x0000028a4f30ce90: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop }
+                      ;*invokevirtual start {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@173 (line 122)
+  0x0000028a4f30ce90: a11c 0000 
+
+  0x0000028a4f30ce94: ;   {other}
+  0x0000028a4f30ce94: 0f1f 8400 | 0415 0009 | e951 1200 | 0048 8bb4 | 24c8 0000 | 0049 8b87 | 0005 0000 | 4d33 d24d 
+  0x0000028a4f30ceb4: 8997 0005 | 0000 4d33 | d24d 8997 | 0805 0000 
+
+  0x0000028a4f30cec4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cec4: 488b d648 | bf78 cd9f | 648a 0200 
+
+  0x0000028a4f30ced0: ;   {metadata('org/eclipse/osgi/internal/loader/classpath/ClasspathManager')}
+  0x0000028a4f30ced0: 0049 ba20 | b10b 018a | 0200 004c | 8997 5806 | 0000 4883 | 8760 0600 | 0001 8b56 | 0c48 3b02 
+  0x0000028a4f30cef0: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cef0: 488b fa48 | bb78 cd9f | 648a 0200 | 0048 8383 | 8006 0000 
+
+  0x0000028a4f30cf04: ;   {metadata(method data for {method} {0x0000028a6456b628} 'getRevision' '()Lorg/eclipse/osgi/container/ModuleRevision;' in 'org/eclipse/osgi/storage/BundleInfo$Generation')}
+  0x0000028a4f30cf04: 0148 bf00 | 407a 648a | 0200 008b | 9fcc 0000 | 0083 c302 | 899f cc00 | 0000 81e3 | feff 1f00 
+  0x0000028a4f30cf24: 85db 0f84 | 1917 0000 | 8b7a 2048 | 8d9c 2438 | 0100 0048 | 8984 24e0 | 0000 0048 | 897b 0848 
+  0x0000028a4f30cf44: 8b07 4883 | c801 4889 | 03f0 480f | b11f 0f84 | 1200 0000 | 482b c448 | 2507 f0ff | ff48 8903 
+  0x0000028a4f30cf64: 0f85 0117 | 0000 49ff | 8750 0500 | 008b 5234 | 488d 8424 | 3801 0000 | 488b 3848 | 85ff 0f84 
+  0x0000028a4f30cf84: 0f00 0000 | 488b 5808 | f048 0fb1 | 3b0f 85e7 | 1600 0049 | ff8f 5005 | 0000 483b | 0248 8bfa 
+  0x0000028a4f30cfa4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30cfa4: 48bb 78cd | 9f64 8a02 | 0000 4883 | 83b8 0600 
+
+  0x0000028a4f30cfb4: ;   {metadata(method data for {method} {0x0000028a64631038} 'getBundle' '()Lorg/osgi/framework/Bundle;' in 'org/eclipse/osgi/container/ModuleRevision')}
+  0x0000028a4f30cfb4: 0001 48bf | 6867 7b64 | 8a02 0000 | 8b9f cc00 | 0000 83c3 | 0289 9fcc | 0000 0081 | e3fe ff1f 
+  0x0000028a4f30cfd4: 0085 db0f | 84bc 1600 | 008b 5220 
+
+  0x0000028a4f30cfe0: ; implicit exception: dispatches to 0x0000028a4f30e6ba
+  0x0000028a4f30cfe0: 483b 0248 
+
+  0x0000028a4f30cfe4: ;   {metadata(method data for {method} {0x0000028a64631038} 'getBundle' '()Lorg/osgi/framework/Bundle;' in 'org/eclipse/osgi/container/ModuleRevision')}
+  0x0000028a4f30cfe4: 8bfa 48bb | 6867 7b64 | 8a02 0000 | 4883 8310 | 0100 0001 
+
+  0x0000028a4f30cff8: ;   {metadata(method data for {method} {0x0000028a6462f5d8} 'getBundle' '()Lorg/osgi/framework/Bundle;' in 'org/eclipse/osgi/container/ModuleRevisions')}
+  0x0000028a4f30cff8: 48bf f068 | 7b64 8a02 | 0000 8b9f | cc00 0000 | 83c3 0289 | 9fcc 0000 | 0081 e3fe | ff1f 0085 
+  0x0000028a4f30d018: db0f 84a0 | 1600 008b | 5214 483b | 0248 8bfa 
+
+  0x0000028a4f30d028: ;   {metadata(method data for {method} {0x0000028a6462f5d8} 'getBundle' '()Lorg/osgi/framework/Bundle;' in 'org/eclipse/osgi/container/ModuleRevisions')}
+  0x0000028a4f30d028: 48bb f068 | 7b64 8a02 | 0000 8b7f | 0849 ba00 | 0000 008a | 0200 0049 | 03fa 483b | bb20 0100 
+  0x0000028a4f30d048: 0075 0d48 | 8383 2801 | 0000 01e9 | 6000 0000 | 483b bb30 | 0100 0075 | 0d48 8383 | 3801 0000 
+  0x0000028a4f30d068: 01e9 4a00 | 0000 4883 | bb20 0100 | 0000 7517 | 4889 bb20 | 0100 0048 | c783 2801 | 0000 0100 
+  0x0000028a4f30d088: 0000 e929 | 0000 0048 | 83bb 3001 | 0000 0075 | 1748 89bb | 3001 0000 | 48c7 8338 | 0100 0001 
+  0x0000028a4f30d0a8: 0000 00e9 | 0800 0000 | 4883 8310 | 0100 0001 | 0f1f 4400 | 0048 b8ff | ffff ffff 
+
+  0x0000028a4f30d0c4: ;   {virtual_call}
+  0x0000028a4f30d0c4: ffff ffe8 
+
+  0x0000028a4f30d0c8: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop [224]=Oop }
+                      ;*invokevirtual getBundle {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.container.ModuleRevisions::getBundle@4 (line 57)
+                      ; - org.eclipse.osgi.container.ModuleRevision::getBundle@4 (line 93)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@189 (line 124)
+  0x0000028a4f30d0c8: b419 2007 
+
+  0x0000028a4f30d0cc: ;   {other}
+  0x0000028a4f30d0cc: 0f1f 8400 | 3c17 000a | 4889 8424 | e800 0000 | 488b 9424 | e000 0000 
+
+  0x0000028a4f30d0e4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d0e4: 48be 78cd | 9f64 8a02 | 0000 8b52 | 0849 ba00 | 0000 008a | 0200 0049 | 03d2 483b | 9600 0700 
+  0x0000028a4f30d104: 0075 0d48 | 8386 0807 | 0000 01e9 | 6000 0000 | 483b 9610 | 0700 0075 | 0d48 8386 | 1807 0000 
+  0x0000028a4f30d124: 01e9 4a00 | 0000 4883 | be00 0700 | 0000 7517 | 4889 9600 | 0700 0048 | c786 0807 | 0000 0100 
+  0x0000028a4f30d144: 0000 e929 | 0000 0048 | 83be 1007 | 0000 0075 | 1748 8996 | 1007 0000 | 48c7 8618 | 0700 0001 
+  0x0000028a4f30d164: 0000 00e9 | 0800 0000 | 4883 86f0 | 0600 0001 | 488b 9424 | e000 0000 | 9048 b8ff | ffff ffff 
+  0x0000028a4f30d184: ;   {virtual_call}
+  0x0000028a4f30d184: ffff ffe8 
+
+  0x0000028a4f30d188: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop [224]=Oop [232]=Oop }
+                      ;*invokevirtual getType {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@196 (line 125)
+  0x0000028a4f30d188: f418 2007 
+
+  0x0000028a4f30d18c: ;   {other}
+  0x0000028a4f30d18c: 0f1f 8400 | fc17 000b 
+
+  0x0000028a4f30d194: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d194: 83f8 0748 | bb78 cd9f | 648a 0200 | 0048 c7c2 | 2807 0000 | 7507 48c7 | c238 0700 | 0048 8b34 
+  0x0000028a4f30d1b4: 1348 8d76 | 0148 8934 | 130f 85c8 | 0400 004c | 8bac 24d0 | 0000 004c | 8b84 2498 | 0000 000f 
+  0x0000028a4f30d1d4: 1f44 0000 
+
+  0x0000028a4f30d1d8: ;   {no_reloc}
+  0x0000028a4f30d1d8: e980 1500 | 0000 0000 | 0000 660f | 1f44 0000 
+
+  0x0000028a4f30d1e8: ; implicit exception: dispatches to 0x0000028a4f30e767
+  0x0000028a4f30d1e8: e98b 1500 | 0090 90bb | 0500 0000 
+
+  0x0000028a4f30d1f4: ;   {metadata('java/lang/Object'[])}
+  0x0000028a4f30d1f4: 48ba 7012 | 0000 8a02 | 0000 4863 | db48 8bfb | 4881 fbff | ffff 000f | 8771 1500 | 0048 c7c6 
+  0x0000028a4f30d214: 1700 0000 | 488d 349e | 4883 e6f8 | 498b 87b8 | 0100 0048 | 8d34 3049 | 3bb7 c801 | 0000 0f87 
+  0x0000028a4f30d234: 4a15 0000 | 4989 b7b8 | 0100 0048 | 2bf0 48c7 | 0001 0000 | 0048 8bca | 49ba 0000 | 0000 8a02 
+  0x0000028a4f30d254: 0000 492b | ca89 4808 | 8958 0c48 | 83ee 1048 | 85f6 0f84 | 1100 0000 | 4833 db48 | c1ee 0348 
+  0x0000028a4f30d274: 895c f008 | 48ff ce75 
+
+  0x0000028a4f30d27c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d27c: f648 ba78 | cd9f 648a | 0200 0048 | 8382 4807 | 0000 0149 | 8b97 8803 | 0000 488b | 1248 85d2 
+  0x0000028a4f30d29c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d29c: 7516 48bf | 78cd 9f64 | 8a02 0000 | 808f 5107 | 0000 01e9 | f800 0000 
+
+  0x0000028a4f30d2b4: ; implicit exception: dispatches to 0x0000028a4f30e78c
+  0x0000028a4f30d2b4: 8b70 0849 | ba00 0000 | 008a 0200 | 0049 03f2 | 8b7a 0849 | ba00 0000 | 008a 0200 | 0049 03fa 
+  0x0000028a4f30d2d4: 488b b6e0 | 0000 0048 | 3bfe 0f84 | 2700 0000 | 8b5e 1448 | 3b34 1f0f | 841a 0000 | 0083 fb20 
+  0x0000028a4f30d2f4: 0f85 9b00 | 0000 5756 
+
+  0x0000028a4f30d2fc: ;   {runtime_call slow_subtype_check Runtime1 stub}
+  0x0000028a4f30d2fc: e8ff 462b | 075f 5e85 | f60f 848a 
+
+  0x0000028a4f30d308: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d308: 0000 0048 | bf78 cd9f | 648a 0200 | 008b 7208 | 49ba 0000 | 0000 8a02 | 0000 4903 | f248 3bb7 
+  0x0000028a4f30d328: 6807 0000 | 750d 4883 | 8770 0700 | 0001 e971 | 0000 0048 | 3bb7 7807 | 0000 750d | 4883 8780 
+  0x0000028a4f30d348: 0700 0001 | e95b 0000 | 0048 83bf | 6807 0000 | 0075 1748 | 89b7 6807 | 0000 48c7 | 8770 0700 
+  0x0000028a4f30d368: 0001 0000 | 00e9 3a00 | 0000 4883 | bf78 0700 | 0000 7517 | 4889 b778 | 0700 0048 | c787 8007 
+  0x0000028a4f30d388: 0000 0100 | 0000 e919 | 0000 00eb 
+
+  0x0000028a4f30d394: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d394: 1748 bf78 | cd9f 648a | 0200 0048 | 83af 5807 | 0000 01e9 | e513 0000 | 488d 7010 | 4c8b d244 
+  0x0000028a4f30d3b4: 8916 488d | 1648 c1ea | 0948 be00 | 0033 4b8a | 0200 00c6 | 0432 004d | 85c0 7516 
+
+  0x0000028a4f30d3d0: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d3d0: 48bf 78cd | 9f64 8a02 | 0000 808f | 8907 0000 | 01e9 fa00 | 0000 8b50 | 0849 ba00 | 0000 008a 
+  0x0000028a4f30d3f0: 0200 0049 | 03d2 418b | 7808 49ba | 0000 0000 | 8a02 0000 | 4903 fa48 | 8b92 e000 | 0000 483b 
+  0x0000028a4f30d410: fa0f 8427 | 0000 008b | 5a14 483b | 141f 0f84 | 1a00 0000 | 83fb 200f | 859c 0000 
+
+  0x0000028a4f30d42c: ;   {runtime_call slow_subtype_check Runtime1 stub}
+  0x0000028a4f30d42c: 0057 52e8 | cc45 2b07 | 5f5a 85d2 | 0f84 8b00 
+
+  0x0000028a4f30d43c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d43c: 0000 48bf | 78cd 9f64 | 8a02 0000 | 418b 5008 | 49ba 0000 | 0000 8a02 | 0000 4903 | d248 3b97 
+  0x0000028a4f30d45c: a007 0000 | 750d 4883 | 87a8 0700 | 0001 e971 | 0000 0048 | 3b97 b007 | 0000 750d | 4883 87b8 
+  0x0000028a4f30d47c: 0700 0001 | e95b 0000 | 0048 83bf | a007 0000 | 0075 1748 | 8997 a007 | 0000 48c7 | 87a8 0700 
+  0x0000028a4f30d49c: 0001 0000 | 00e9 3a00 | 0000 4883 | bfb0 0700 | 0000 7517 | 4889 97b0 | 0700 0048 | c787 b807 
+  0x0000028a4f30d4bc: 0000 0100 | 0000 e919 | 0000 00eb 
+
+  0x0000028a4f30d4c8: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d4c8: 1748 bf78 | cd9f 648a | 0200 0048 | 83af 9007 | 0000 01e9 | bf12 0000 | 488d 5014 | 4d8b d044 
+  0x0000028a4f30d4e8: 8912 488d | 1248 c1ea | 09c6 0432 | 0049 3b45 | 0049 8bd5 
+
+  0x0000028a4f30d4fc: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d4fc: 48be 78cd | 9f64 8a02 | 0000 4883 | 86c8 0700 
+
+  0x0000028a4f30d50c: ;   {metadata(method data for {method} {0x0000028a6459fc60} 'getStateChangeOwner' '()Ljava/lang/Thread;' in 'org/eclipse/osgi/container/Module')}
+  0x0000028a4f30d50c: 0001 48ba | d8d9 9f64 | 8a02 0000 | 8bb2 cc00 | 0000 83c6 | 0289 b2cc | 0000 0081 | e6fe ff1f 
+  0x0000028a4f30d52c: 0085 f60f | 8478 1200 | 0041 8b55 | 2448 3b02 
+
+  0x0000028a4f30d53c: ;   {metadata(method data for {method} {0x0000028a6459fc60} 'getStateChangeOwner' '()Ljava/lang/Thread;' in 'org/eclipse/osgi/container/Module')}
+  0x0000028a4f30d53c: 488b f248 | bfd8 d99f | 648a 0200 | 0048 8387 | 1001 0000 
+
+  0x0000028a4f30d550: ;   {metadata(method data for {method} {0x0000028a6462ec68} 'getOwner' '()Ljava/lang/Thread;' in 'org/eclipse/osgi/internal/container/EquinoxReentrantLock')}
+  0x0000028a4f30d550: 0148 be60 | db9f 648a | 0200 008b | becc 0000 | 0083 c702 | 89be cc00 | 0000 81e7 | feff 1f00 
+  0x0000028a4f30d570: 85ff 0f84 | 5b12 0000 
+
+  0x0000028a4f30d578: ;   {metadata(method data for {method} {0x0000028a6462ec68} 'getOwner' '()Ljava/lang/Thread;' in 'org/eclipse/osgi/internal/container/EquinoxReentrantLock')}
+  0x0000028a4f30d578: 488b f248 | bf60 db9f | 648a 0200 | 0048 8387 | 1001 0000 
+
+  0x0000028a4f30d58c: ;   {metadata(method data for {method} {0x0000028a00179418} 'getOwner' '()Ljava/lang/Thread;' in 'java/util/concurrent/locks/ReentrantLock')}
+  0x0000028a4f30d58c: 0148 bed8 | e988 648a | 0200 008b | becc 0000 | 0083 c702 | 89be cc00 | 0000 81e7 | feff 1f00 
+  0x0000028a4f30d5ac: 85ff 0f84 | 4012 0000 | 8b52 0c48 | 3b02 488b 
+
+  0x0000028a4f30d5bc: ;   {metadata(method data for {method} {0x0000028a00179418} 'getOwner' '()Ljava/lang/Thread;' in 'java/util/concurrent/locks/ReentrantLock')}
+  0x0000028a4f30d5bc: f248 bfd8 | e988 648a | 0200 0048 | 8387 1001 
+
+  0x0000028a4f30d5cc: ;   {metadata(method data for {method} {0x0000028a001ad388} 'getOwner' '()Ljava/lang/Thread;' in 'java/util/concurrent/locks/ReentrantLock$Sync')}
+  0x0000028a4f30d5cc: 0000 0148 | be60 eb88 | 648a 0200 | 008b becc | 0000 0083 | c702 89be | cc00 0000 | 81e7 feff 
+  0x0000028a4f30d5ec: 1f00 85ff | 0f84 2412 | 0000 488b 
+
+  0x0000028a4f30d5f8: ;   {metadata(method data for {method} {0x0000028a001ad388} 'getOwner' '()Ljava/lang/Thread;' in 'java/util/concurrent/locks/ReentrantLock$Sync')}
+  0x0000028a4f30d5f8: f248 bf60 | eb88 648a | 0200 0048 | 8387 1001 | 0000 018b | 7210 85f6 
+
+  0x0000028a4f30d610: ;   {metadata(method data for {method} {0x0000028a001ad388} 'getOwner' '()Ljava/lang/Thread;' in 'java/util/concurrent/locks/ReentrantLock$Sync')}
+  0x0000028a4f30d610: 48be 60eb | 8864 8a02 | 0000 48c7 | c748 0100 | 0075 0748 | c7c7 5801 | 0000 488b | 1c3e 488d 
+  0x0000028a4f30d630: 5b01 4889 | 1c3e 0f85 | 1f00 0000 
+
+  0x0000028a4f30d63c: ;   {metadata(method data for {method} {0x0000028a001ad388} 'getOwner' '()Ljava/lang/Thread;' in 'java/util/concurrent/locks/ReentrantLock$Sync')}
+  0x0000028a4f30d63c: 48ba 60eb | 8864 8a02 | 0000 ff82 | 6801 0000 
+
+  0x0000028a4f30d64c: ;   {oop(nullptr)}
+  0x0000028a4f30d64c: 48be 0000 | 0000 0000 | 0000 e91b | 0000 0048 
+
+  0x0000028a4f30d65c: ;   {metadata(method data for {method} {0x0000028a001ad388} 'getOwner' '()Ljava/lang/Thread;' in 'java/util/concurrent/locks/ReentrantLock$Sync')}
+  0x0000028a4f30d65c: 8bf2 48bf | 60eb 8864 | 8a02 0000 | 4883 8780 | 0100 0001 | 8b52 0c48 | 8bf2 4c89 | 8c24 3001 
+  0x0000028a4f30d67c: 0000 488b | bc24 e800 | 0000 e99e | 0500 0048 | 8b84 24e8 | 0000 000f | 1f44 0000 
+
+  0x0000028a4f30d698: ;   {no_reloc}
+  0x0000028a4f30d698: e916 1200 | 0000 0000 | 0000 660f | 1f44 0000 
+
+  0x0000028a4f30d6a8: ; implicit exception: dispatches to 0x0000028a4f30e8bd
+  0x0000028a4f30d6a8: e920 1200 | 0090 483b | 0048 8bf8 
+
+  0x0000028a4f30d6b4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d6b4: 48bb 78cd | 9f64 8a02 | 0000 8b7f | 0849 ba00 | 0000 008a | 0200 0049 | 03fa 483b | bb70 0900 
+  0x0000028a4f30d6d4: 0075 0d48 | 8383 7809 | 0000 01e9 | 6000 0000 | 483b bb80 | 0900 0075 | 0d48 8383 | 8809 0000 
+  0x0000028a4f30d6f4: 01e9 4a00 | 0000 4883 | bb70 0900 | 0000 7517 | 4889 bb70 | 0900 0048 | c783 7809 | 0000 0100 
+  0x0000028a4f30d714: 0000 e929 | 0000 0048 | 83bb 8009 | 0000 0075 | 1748 89bb | 8009 0000 | 48c7 8388 | 0900 0001 
+  0x0000028a4f30d734: 0000 00e9 | 0800 0000 | 4883 8360 | 0900 0001 | 488b d048 | 89b4 24f0 | 0000 0066 | 0f1f 4400 
+  0x0000028a4f30d754: 0048 b8ff | ffff ffff 
+
+  0x0000028a4f30d75c: ;   {virtual_call}
+  0x0000028a4f30d75c: ffff ffe8 
+
+  0x0000028a4f30d760: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop [240]=Oop }
+                      ;*invokeinterface getSymbolicName {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@277 (line 131)
+  0x0000028a4f30d760: 1c13 2007 
+
+  0x0000028a4f30d764: ;   {other}
+  0x0000028a4f30d764: 0f1f 8400 | d41d 000c | 488b 9424 | e800 0000 
+
+  0x0000028a4f30d774: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d774: 48be 78cd | 9f64 8a02 | 0000 8b52 | 0849 ba00 | 0000 008a | 0200 0049 | 03d2 483b | 96a8 0900 
+  0x0000028a4f30d794: 0075 0d48 | 8386 b009 | 0000 01e9 | 6000 0000 | 483b 96b8 | 0900 0075 | 0d48 8386 | c009 0000 
+  0x0000028a4f30d7b4: 01e9 4a00 | 0000 4883 | bea8 0900 | 0000 7517 | 4889 96a8 | 0900 0048 | c786 b009 | 0000 0100 
+  0x0000028a4f30d7d4: 0000 e929 | 0000 0048 | 83be b809 | 0000 0075 | 1748 8996 | b809 0000 | 48c7 86c0 | 0900 0001 
+  0x0000028a4f30d7f4: 0000 00e9 | 0800 0000 | 4883 8698 | 0900 0001 | 488b 9424 | e800 0000 | 4889 8424 | f800 0000 
+  0x0000028a4f30d814: 9048 b8ff | ffff ffff 
+
+  0x0000028a4f30d81c: ;   {virtual_call}
+  0x0000028a4f30d81c: ffff ffe8 
+
+  0x0000028a4f30d820: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop [240]=Oop [248]=Oop }
+                      ;*invokeinterface getBundleId {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@284 (line 132)
+  0x0000028a4f30d820: 5c12 2007 
+
+  0x0000028a4f30d824: ;   {other}
+  0x0000028a4f30d824: 0f1f 8400 | 941e 000d 
+
+  0x0000028a4f30d82c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d82c: 48ba 78cd | 9f64 8a02 | 0000 4883 | 82d0 0900 | 0001 488b | d066 0f1f 
+
+  0x0000028a4f30d844: ;   {static_call}
+  0x0000028a4f30d844: 4400 00e8 
+
+  0x0000028a4f30d848: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop [240]=Oop [248]=Oop }
+                      ;*invokestatic toString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@289 (line 132)
+  0x0000028a4f30d848: 3415 2007 
+
+  0x0000028a4f30d84c: ;   {other}
+  0x0000028a4f30d84c: 0f1f 8400 | bc1e 000e | 488b 9424 | f000 0000 | 4c8b 8424 | f800 0000 
+
+  0x0000028a4f30d864: ;   {static_call}
+  0x0000028a4f30d864: 4c8b c8e8 
+
+  0x0000028a4f30d868: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop }
+                      ;*invokestatic bind {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@292 (line 131)
+  0x0000028a4f30d868: 1415 2007 
+
+  0x0000028a4f30d86c: ;   {other}
+  0x0000028a4f30d86c: 0f1f 8400 | dc1e 000f | 0f1f 4000 
+
+  0x0000028a4f30d878: ;   {no_reloc}
+  0x0000028a4f30d878: e96e 1000 | 0000 0000 | 0000 488b | d849 8b87 | b801 0000 | 488d 7828 | 493b bfc8 | 0100 000f 
+  0x0000028a4f30d898: 8758 1000 | 0049 89bf | b801 0000 | 48c7 0001 | 0000 0048 | 8bca 49ba | 0000 0000 | 8a02 0000 
+  0x0000028a4f30d8b8: 492b ca89 | 4808 4833 | c989 480c | 4833 c948 | 8948 1048 | 8948 1848 | 8948 2048 | 8984 2400 
+  0x0000028a4f30d8d8: 0100 004c 
+
+  0x0000028a4f30d8dc: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d8dc: 8bc0 49b9 | 78cd 9f64 | 8a02 0000 | 4983 81f0 | 0900 0001 | 4c8b c34c | 8b8c 24e0 | 0000 0048 
+  0x0000028a4f30d8fc: 8bd0 4889 | 9c24 0801 
+
+  0x0000028a4f30d904: ;   {optimized virtual_call}
+  0x0000028a4f30d904: 0000 90e8 
+
+  0x0000028a4f30d908: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop [256]=Oop [264]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@305 (line 133)
+  0x0000028a4f30d908: 740e 2007 
+
+  0x0000028a4f30d90c: ;   {other}
+  0x0000028a4f30d90c: 0f1f 8400 | 7c1f 0010 | 488b 9424 | a000 0000 | 8b72 1448 | 3b06 4c8b 
+
+  0x0000028a4f30d924: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d924: c649 b978 | cd9f 648a | 0200 0045 | 8b40 0849 | ba00 0000 | 008a 0200 | 004d 03c2 | 4d3b 8110 
+  0x0000028a4f30d944: 0a00 0075 | 0d49 8381 | 180a 0000 | 01e9 6000 | 0000 4d3b | 8120 0a00 | 0075 0d49 | 8381 280a 
+  0x0000028a4f30d964: 0000 01e9 | 4a00 0000 | 4983 b910 | 0a00 0000 | 7517 4d89 | 8110 0a00 | 0049 c781 | 180a 0000 
+  0x0000028a4f30d984: 0100 0000 | e929 0000 | 0049 83b9 | 200a 0000 | 0075 174d | 8981 200a | 0000 49c7 | 8128 0a00 
+  0x0000028a4f30d9a4: 0001 0000 | 00e9 0800 | 0000 4983 | 8100 0a00 | 0001 4c8b | 8424 c800 | 0000 4c8b | 8c24 0001 
+  0x0000028a4f30d9c4: 0000 488b | d60f 1f40 | 0048 b8ff | ffff ffff 
+
+  0x0000028a4f30d9d4: ;   {virtual_call}
+  0x0000028a4f30d9d4: ffff ffe8 
+
+  0x0000028a4f30d9d8: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [256]=Oop [264]=Oop }
+                      ;*invokeinterface put {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@318 (line 134)
+  0x0000028a4f30d9d8: a410 2007 
+
+  0x0000028a4f30d9dc: ;   {other}
+  0x0000028a4f30d9dc: 0f1f 8400 | 4c20 0011 | 488b 9424 | a000 0000 | 8b72 1848 | 3b06 488b 
+
+  0x0000028a4f30d9f4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30d9f4: c648 bf78 | cd9f 648a 
+
+  0x0000028a4f30d9fc: ;   {metadata('org/eclipse/osgi/internal/framework/EquinoxContainer')}
+  0x0000028a4f30d9fc: 0200 0049 | ba00 b008 | 018a 0200 | 004c 8997 | 480a 0000 | 4883 8750 | 0a00 0001 | 8b46 140f 
+  0x0000028a4f30da1c: be40 2385 
+
+  0x0000028a4f30da20: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30da20: c048 b878 | cd9f 648a | 0200 0048 | c7c7 800a | 0000 7507 | 48c7 c770 | 0a00 0048 | 8b0c 3848 
+  0x0000028a4f30da40: 8d49 0148 | 890c 380f | 851b 0700 | 0048 8bc6 
+
+  0x0000028a4f30da50: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30da50: 48bf 78cd | 9f64 8a02 
+
+  0x0000028a4f30da58: ;   {metadata('org/eclipse/osgi/internal/framework/EquinoxContainer')}
+  0x0000028a4f30da58: 0000 49ba | 00b0 0801 | 8a02 0000 | 4c89 9710 | 0b00 0048 | 8387 180b 
+
+  0x0000028a4f30da70: ;   {metadata(method data for {method} {0x0000028a644a2358} 'getEventPublisher' '()Lorg/eclipse/osgi/internal/framework/EquinoxEventPublisher;' in 'org/eclipse/osgi/internal/framework/EquinoxContainer')}
+  0x0000028a4f30da70: 0000 0148 | b880 ef9a | 648a 0200 | 008b b8cc | 0000 0083 | c702 89b8 | cc00 0000 | 81e7 feff 
+  0x0000028a4f30da90: 1f00 85ff | 0f84 770e | 0000 8b7e | 2c48 8d8c | 2438 0100 | 0048 8979 | 0848 8b07 | 4883 c801 
+  0x0000028a4f30dab0: 4889 01f0 | 480f b10f | 0f84 1200 | 0000 482b | c448 2507 | f0ff ff48 | 8901 0f85 | 670e 0000 
+  0x0000028a4f30dad0: 49ff 8750 | 0500 008b | 5e28 488d | 8424 3801 | 0000 488b | 3048 85f6 | 0f84 0f00 | 0000 488b 
+  0x0000028a4f30daf0: 7808 f048 | 0fb1 370f | 854d 0e00 | 0049 ff8f | 5005 0000 | 4889 9c24 | 1001 0000 | e90d 0000 
+  0x0000028a4f30db10: 0048 8b84 | 24c0 0000 | 00e9 9aeb | ffff 6690 
+
+  0x0000028a4f30db20: ;   {no_reloc}
+  0x0000028a4f30db20: e94a 0e00 | 0000 0000 | 0000 80ba | 3101 0000 | 040f 8547 | 0e00 0049 | 8b87 b801 | 0000 488d 
+  0x0000028a4f30db40: 7828 493b | bfc8 0100 | 000f 872f | 0e00 0049 | 89bf b801 | 0000 48c7 | 0001 0000 | 0048 8bca 
+  0x0000028a4f30db60: 49ba 0000 | 0000 8a02 | 0000 492b | ca89 4808 | 4833 c989 | 480c 4833 | c948 8948 | 1048 8948 
+  0x0000028a4f30db80: 1848 8948 | 204c 8bc0 
+
+  0x0000028a4f30db88: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30db88: 49b9 78cd | 9f64 8a02 | 0000 4983 | 8138 0b00 | 0001 4c8b | 8424 0801 | 0000 4c8b | 8c24 e000 
+  0x0000028a4f30dba8: 0000 488b | d048 8984 | 2418 0100 
+
+  0x0000028a4f30dbb4: ;   {optimized virtual_call}
+  0x0000028a4f30dbb4: 0066 90e8 
+
+  0x0000028a4f30dbb8: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [232]=Oop [272]=Oop [280]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@377 (line 140)
+  0x0000028a4f30dbb8: c40b 2007 
+
+  0x0000028a4f30dbbc: ;   {other}
+  0x0000028a4f30dbbc: 0f1f 8400 | 2c22 0012 | 488b 9c24 | 1001 0000 
+
+  0x0000028a4f30dbcc: ; implicit exception: dispatches to 0x0000028a4f30e98b
+  0x0000028a4f30dbcc: 483b 034c 
+
+  0x0000028a4f30dbd0: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30dbd0: 8bc3 49b9 | 78cd 9f64 | 8a02 0000 
+
+  0x0000028a4f30dbdc: ;   {metadata('org/eclipse/osgi/internal/framework/EquinoxEventPublisher')}
+  0x0000028a4f30dbdc: 49ba 3034 | 0b01 8a02 | 0000 4d89 | 9158 0b00 | 0049 8381 | 600b 0000 | 0141 b802 | 0000 004c 
+  0x0000028a4f30dbfc: 8b8c 24e8 | 0000 0048 | 8bbc 2418 | 0100 0048 
+
+  0x0000028a4f30dc0c: ;   {optimized virtual_call}
+  0x0000028a4f30dc0c: 8bd3 90e8 
+
+  0x0000028a4f30dc10: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop }
+                      ;*invokevirtual publishFrameworkEvent {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@380 (line 139)
+  0x0000028a4f30dc10: 6c0b 2007 
+
+  0x0000028a4f30dc14: ;   {other}
+  0x0000028a4f30dc14: 0f1f 8400 | 8422 0013 | 488b 8424 | c000 0000 | e98f eaff | ff48 85f6 
+
+  0x0000028a4f30dc2c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30dc2c: 7517 49b8 | 78cd 9f64 | 8a02 0000 | 4180 88f9 | 0700 0001 | e9fd 0000 | 008b 4808 | 49ba 0000 
+  0x0000028a4f30dc4c: 0000 8a02 | 0000 4903 | ca44 8b46 | 0849 ba00 | 0000 008a | 0200 004d | 03c2 488b | 89e0 0000 
+  0x0000028a4f30dc6c: 004c 3bc1 | 0f84 2b00 | 0000 448b | 5914 4b3b | 0c18 0f84 | 1d00 0000 | 4183 fb20 | 0f85 9d00 
+  0x0000028a4f30dc8c: 0000 4150 
+
+  0x0000028a4f30dc90: ;   {runtime_call slow_subtype_check Runtime1 stub}
+  0x0000028a4f30dc90: 51e8 6a3d | 2b07 4158 | 5985 c90f | 848a 0000 
+
+  0x0000028a4f30dca0: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30dca0: 0049 b878 | cd9f 648a | 0200 008b | 4e08 49ba | 0000 0000 | 8a02 0000 | 4903 ca49 | 3b88 1008 
+  0x0000028a4f30dcc0: 0000 750d | 4983 8018 | 0800 0001 | e971 0000 | 0049 3b88 | 2008 0000 | 750d 4983 | 8028 0800 
+  0x0000028a4f30dce0: 0001 e95b | 0000 0049 | 83b8 1008 | 0000 0075 | 1749 8988 | 1008 0000 | 49c7 8018 | 0800 0001 
+  0x0000028a4f30dd00: 0000 00e9 | 3a00 0000 | 4983 b820 | 0800 0000 | 7517 4989 | 8820 0800 | 0049 c780 | 2808 0000 
+  0x0000028a4f30dd20: 0100 0000 | e919 0000 
+
+  0x0000028a4f30dd28: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30dd28: 00eb 1749 | b878 cd9f | 648a 0200 | 0049 83a8 | 0008 0000 | 01e9 530c | 0000 488d | 4818 4c8b 
+  0x0000028a4f30dd48: d644 8911 | 488d 3148 | c1ee 0948 | b900 0033 | 4b8a 0200 | 00c6 040e | 0048 85ff 
+
+  0x0000028a4f30dd64: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30dd64: 7517 49b8 | 78cd 9f64 | 8a02 0000 | 4180 8831 | 0800 0001 | e9fd 0000 | 008b 7008 | 49ba 0000 
+  0x0000028a4f30dd84: 0000 8a02 | 0000 4903 | f244 8b47 | 0849 ba00 | 0000 008a | 0200 004d | 03c2 488b | b6e0 0000 
+  0x0000028a4f30dda4: 004c 3bc6 | 0f84 2b00 | 0000 448b | 5e14 4b3b | 3418 0f84 | 1d00 0000 | 4183 fb20 | 0f85 9d00 
+  0x0000028a4f30ddc4: 0000 4150 
+
+  0x0000028a4f30ddc8: ;   {runtime_call slow_subtype_check Runtime1 stub}
+  0x0000028a4f30ddc8: 56e8 323c | 2b07 4158 | 5e85 f60f | 848a 0000 
+
+  0x0000028a4f30ddd8: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30ddd8: 0049 b878 | cd9f 648a | 0200 008b | 7708 49ba | 0000 0000 | 8a02 0000 | 4903 f249 | 3bb0 4808 
+  0x0000028a4f30ddf8: 0000 750d | 4983 8050 | 0800 0001 | e971 0000 | 0049 3bb0 | 5808 0000 | 750d 4983 | 8060 0800 
+  0x0000028a4f30de18: 0001 e95b | 0000 0049 | 83b8 4808 | 0000 0075 | 1749 89b0 | 4808 0000 | 49c7 8050 | 0800 0001 
+  0x0000028a4f30de38: 0000 00e9 | 3a00 0000 | 4983 b858 | 0800 0000 | 7517 4989 | b058 0800 | 0049 c780 | 6008 0000 
+  0x0000028a4f30de58: 0100 0000 | e919 0000 
+
+  0x0000028a4f30de60: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30de60: 00eb 1749 | b878 cd9f | 648a 0200 | 0049 83a8 | 3808 0000 | 01e9 290b | 0000 488d | 701c 4c8b 
+  0x0000028a4f30de80: d744 8916 | 488d 3648 | c1ee 09c6 
+
+  0x0000028a4f30de8c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30de8c: 040e 0048 | be78 cd9f | 648a 0200 | 0048 8386 | 7008 0000 | 0148 898c | 2428 0100 | 0048 8984 
+  0x0000028a4f30deac: 2420 0100 
+
+  0x0000028a4f30deb0: ;   {runtime_call}
+  0x0000028a4f30deb0: 0048 b8d0 | 26f2 a8fa | 7f00 00ff 
+
+  0x0000028a4f30debc: ;   {other}
+  0x0000028a4f30debc: d00f 1f84 | 0000 0000 
+
+  0x0000028a4f30dec4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30dec4: 0048 ba78 | cd9f 648a | 0200 0048 | 8382 8008 | 0000 0148 | 8b94 24d8 | 0000 0048 | 2bc2 488b 
+  0x0000028a4f30dee4: ;   {static_call}
+  0x0000028a4f30dee4: d066 90e8 
+
+  0x0000028a4f30dee8: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [224]=Oop [288]=Oop [304]=Oop }
+                      ;*invokestatic valueOf {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@242 (line 127)
+  0x0000028a4f30dee8: 940e 2007 
+
+  0x0000028a4f30deec: ;   {other}
+  0x0000028a4f30deec: 0f1f 8400 | 5c25 0014 | 4c8b 8424 | 2001 0000 | 4885 c075 
+
+  0x0000028a4f30df00: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30df00: 1648 be78 | cd9f 648a | 0200 0080 | 8e89 0800 | 0001 e9f9 | 0000 0041 | 8b50 0849 | ba00 0000 
+  0x0000028a4f30df20: 008a 0200 | 0049 03d2 | 8b70 0849 | ba00 0000 | 008a 0200 | 0049 03f2 | 488b 92e0 | 0000 0048 
+  0x0000028a4f30df40: 3bf2 0f84 | 2700 0000 | 8b7a 1448 | 3b14 3e0f | 841a 0000 | 0083 ff20 | 0f85 9b00 | 0000 5652 
+  0x0000028a4f30df60: ;   {runtime_call slow_subtype_check Runtime1 stub}
+  0x0000028a4f30df60: e89b 3a2b | 075e 5a85 | d20f 848a 
+
+  0x0000028a4f30df6c: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30df6c: 0000 0048 | be78 cd9f | 648a 0200 | 008b 5008 | 49ba 0000 | 0000 8a02 | 0000 4903 | d248 3b96 
+  0x0000028a4f30df8c: a008 0000 | 750d 4883 | 86a8 0800 | 0001 e971 | 0000 0048 | 3b96 b008 | 0000 750d | 4883 86b8 
+  0x0000028a4f30dfac: 0800 0001 | e95b 0000 | 0048 83be | a008 0000 | 0075 1748 | 8996 a008 | 0000 48c7 | 86a8 0800 
+  0x0000028a4f30dfcc: 0001 0000 | 00e9 3a00 | 0000 4883 | beb0 0800 | 0000 7517 | 4889 96b0 | 0800 0048 | c786 b808 
+  0x0000028a4f30dfec: 0000 0100 | 0000 e919 | 0000 00eb 
+
+  0x0000028a4f30dff8: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30dff8: 1748 be78 | cd9f 648a | 0200 0048 | 83ae 9008 | 0000 01e9 | a109 0000 | 498d 5020 | 4c8b d044 
+  0x0000028a4f30e018: 8912 488d | 1248 c1ea | 0948 8b8c | 2428 0100 | 00c6 040a | 0048 8b94 | 2430 0100 
+
+  0x0000028a4f30e034: ;   {static_call}
+  0x0000028a4f30e034: 0066 90e8 
+
+  0x0000028a4f30e038: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [224]=Oop }
+                      ;*invokestatic bind {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@246 (line 126)
+  0x0000028a4f30e038: 440d 2007 
+
+  0x0000028a4f30e03c: ;   {other}
+  0x0000028a4f30e03c: 0f1f 8400 | ac26 0015 | 488b 9424 | a000 0000 | 448b 4218 
+
+  0x0000028a4f30e050: ; implicit exception: dispatches to 0x0000028a4f30e9ba
+  0x0000028a4f30e050: 493b 004d 
+
+  0x0000028a4f30e054: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e054: 8bc8 48bf | 78cd 9f64 | 8a02 0000 
+
+  0x0000028a4f30e060: ;   {metadata('org/eclipse/osgi/internal/framework/EquinoxContainer')}
+  0x0000028a4f30e060: 49ba 00b0 | 0801 8a02 | 0000 4c89 | 97e8 0800 | 0048 8387 | f008 0000 | 0141 8b58 | 1848 3b03 
+  0x0000028a4f30e080: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e080: 4c8b c349 | b978 cd9f | 648a 0200 
+
+  0x0000028a4f30e08c: ;   {metadata('org/eclipse/osgi/internal/log/EquinoxLogServices')}
+  0x0000028a4f30e08c: 0049 ba30 | 0e09 018a | 0200 004d | 8991 2009 | 0000 4983 | 8128 0900 
+
+  0x0000028a4f30e0a4: ;   {oop("org.eclipse.osgi"{0x00000000d72f6ac0})}
+  0x0000028a4f30e0a4: 0001 49b8 | c06a 2fd7 | 0000 0000 | 41b9 0200 | 0000 488b | f848 8bb4 | 24e0 0000 | 0048 8bd3 
+  0x0000028a4f30e0c4: ;   {optimized virtual_call}
+  0x0000028a4f30e0c4: 6666 90e8 
+
+  0x0000028a4f30e0c8: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop }
+                      ;*invokevirtual log {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@266 (line 128)
+  0x0000028a4f30e0c8: b406 2007 
+
+  0x0000028a4f30e0cc: ;   {other}
+  0x0000028a4f30e0cc: 0f1f 8400 | 3c27 0016 
+
+  0x0000028a4f30e0d4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e0d4: 49b8 78cd | 9f64 8a02 | 0000 41ff | 8048 0900 | 0048 8b84 | 24c0 0000 | 00e9 c6e5 
+
+  0x0000028a4f30e0f0: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e0f0: ffff 49b8 | 78cd 9f64 | 8a02 0000 | 41ff 8030 | 0600 0048 | 8b84 24c0 | 0000 00e9 | a8e5 ffff 
+  0x0000028a4f30e110: 4881 c450 | 0100 005d 
+
+  0x0000028a4f30e118: ;   {poll_return}
+  0x0000028a4f30e118: 493b a750 | 0400 000f | 879f 0800 | 00c3 4881 | c450 0100 
+
+  0x0000028a4f30e12c: ;   {poll_return}
+  0x0000028a4f30e12c: 005d 493b | a750 0400 | 000f 879f | 0800 00c3 | 4881 c450 | 0100 005d 
+
+  0x0000028a4f30e144: ;   {poll_return}
+  0x0000028a4f30e144: 493b a750 | 0400 000f | 879f 0800 | 00c3 4881 | c450 0100 
+
+  0x0000028a4f30e158: ;   {poll_return}
+  0x0000028a4f30e158: 005d 493b | a750 0400 | 000f 879f | 0800 00c3 | 488b 8424 | 0801 0000 | 488b 8c24 | e000 0000 
+  0x0000028a4f30e178: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e178: 4c8b c649 | b978 cd9f | 648a 0200 
+
+  0x0000028a4f30e184: ;   {metadata('org/eclipse/osgi/internal/framework/EquinoxContainer')}
+  0x0000028a4f30e184: 0049 ba00 | b008 018a | 0200 004d | 8991 a00a | 0000 4983 | 81a8 0a00 | 0001 8b56 | 1848 3b02 
+  0x0000028a4f30e1a4: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e1a4: 4c8b c249 | b978 cd9f | 648a 0200 
+
+  0x0000028a4f30e1b0: ;   {metadata('org/eclipse/osgi/internal/log/EquinoxLogServices')}
+  0x0000028a4f30e1b0: 0049 ba30 | 0e09 018a | 0200 004d | 8991 d80a | 0000 4983 | 81e0 0a00 
+
+  0x0000028a4f30e1c8: ;   {oop("org.eclipse.osgi"{0x00000000d72f6ac0})}
+  0x0000028a4f30e1c8: 0001 49b8 | c06a 2fd7 | 0000 0000 | 41b9 0400 | 0000 488b | f848 8bf1 
+
+  0x0000028a4f30e1e0: ;   {oop(nullptr)}
+  0x0000028a4f30e1e0: 48b9 0000 | 0000 0000 | 0000 0f1f 
+
+  0x0000028a4f30e1ec: ;   {optimized virtual_call}
+  0x0000028a4f30e1ec: 4400 00e8 
+
+  0x0000028a4f30e1f0: ; ImmutableOopMap {[256]=Oop }
+                      ;*invokevirtual log {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@353 (line 136)
+  0x0000028a4f30e1f0: 8c05 2007 
+
+  0x0000028a4f30e1f4: ;   {other}
+  0x0000028a4f30e1f4: 0f1f 8400 | 6428 0017 | 488b 8424 | 0001 0000 | e9a4 0800 | 0048 8bb4 | 24c8 0000 | 008b 5214 
+  0x0000028a4f30e214: ; implicit exception: dispatches to 0x0000028a4f30ea21
+  0x0000028a4f30e214: 483b 024c 
+
+  0x0000028a4f30e218: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e218: 8bc2 48bf | 78cd 9f64 | 8a02 0000 | 458b 4008 | 49ba 0000 | 0000 8a02 | 0000 4d03 | c24c 3b87 
+  0x0000028a4f30e238: 7004 0000 | 750d 4883 | 8778 0400 | 0001 e960 | 0000 004c | 3b87 8004 | 0000 750d | 4883 8788 
+  0x0000028a4f30e258: 0400 0001 | e94a 0000 | 0048 83bf | 7004 0000 | 0075 174c | 8987 7004 | 0000 48c7 | 8778 0400 
+  0x0000028a4f30e278: 0001 0000 | 00e9 2900 | 0000 4883 | bf80 0400 | 0000 7517 | 4c89 8780 | 0400 0048 | c787 8804 
+  0x0000028a4f30e298: 0000 0100 | 0000 e908 | 0000 0048 | 8387 6004 | 0000 014c | 8bc6 0f1f | 8000 0000 | 0048 b8ff 
+  0x0000028a4f30e2b8: ffff ffff 
+
+  0x0000028a4f30e2bc: ;   {virtual_call}
+  0x0000028a4f30e2bc: ffff ffe8 
+
+  0x0000028a4f30e2c0: ; ImmutableOopMap {}
+                      ;*invokeinterface get {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@128 (line 110)
+  0x0000028a4f30e2c0: bc07 2007 
+
+  0x0000028a4f30e2c4: ;   {other}
+  0x0000028a4f30e2c4: 0f1f 8400 | 3429 0018 | 4885 c075 
+
+  0x0000028a4f30e2d0: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e2d0: 1648 bf78 | cd9f 648a | 0200 0080 | 8f91 0400 | 0001 e9cc 
+
+  0x0000028a4f30e2e4: ;   {metadata('java/lang/ClassNotFoundException')}
+  0x0000028a4f30e2e4: 0000 0048 | bb88 9306 | 008a 0200 | 008b 7008 | 49ba 0000 | 0000 8a02 | 0000 4903 | f248 3bde 
+  0x0000028a4f30e304: 0f85 8d00 
+
+  0x0000028a4f30e308: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e308: 0000 48bf | 78cd 9f64 | 8a02 0000 | 8b58 0849 | ba00 0000 | 008a 0200 | 0049 03da | 483b 9fa8 
+  0x0000028a4f30e328: 0400 0075 | 0d48 8387 | b004 0000 | 01e9 7900 | 0000 483b | 9fb8 0400 | 0075 0d48 | 8387 c004 
+  0x0000028a4f30e348: 0000 01e9 | 6300 0000 | 4883 bfa8 | 0400 0000 | 7517 4889 | 9fa8 0400 | 0048 c787 | b004 0000 
+  0x0000028a4f30e368: 0100 0000 | e942 0000 | 0048 83bf | b804 0000 | 0075 1748 | 899f b804 | 0000 48c7 | 87c0 0400 
+  0x0000028a4f30e388: 0001 0000 | 00e9 2100 | 0000 e91c 
+
+  0x0000028a4f30e394: ;   {metadata(method data for {method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e394: 0000 0048 | bf78 cd9f | 648a 0200 | 0048 83af | 9804 0000 | 01e9 7806 | 0000 e900 | 0000 0048 
+  0x0000028a4f30e3b4: 3b00 e9f2 | 0600 0049 | 8b87 0005 | 0000 4d33 | d24d 8997 | 0005 0000 | 4d33 d24d | 8997 0805 
+  0x0000028a4f30e3d4: 0000 488b | f048 8d84 | 2438 0100 | 0048 8b38 | 4885 ff0f | 840f 0000 | 0048 8b58 | 08f0 480f 
+  0x0000028a4f30e3f4: b13b 0f85 | 3806 0000 | 49ff 8f50 | 0500 0048 | 8bc6 e9a2 | 0600 0049 | 8b87 0005 | 0000 4d33 
+  0x0000028a4f30e414: d24d 8997 | 0005 0000 | 4d33 d24d | 8997 0805 | 0000 488b | f048 8d84 | 2438 0100 | 0048 8b38 
+  0x0000028a4f30e434: 4885 ff0f | 840f 0000 | 0048 8b58 | 08f0 480f | b13b 0f85 | fe05 0000 | 49ff 8f50 | 0500 0048 
+  0x0000028a4f30e454: 8bc6 e952 | 0600 0049 | 8b87 0005 | 0000 4d33 | d24d 8997 | 0005 0000 | 4d33 d24d | 8997 0805 
+  0x0000028a4f30e474: 0000 488b | f048 8d84 | 2438 0100 | 0048 8b38 | 4885 ff0f | 840f 0000 | 0048 8b58 | 08f0 480f 
+  0x0000028a4f30e494: ;   {no_reloc}
+  0x0000028a4f30e494: b13b 0f85 | c405 0000 | 49ff 8f50 | 0500 0048 | 8bc6 e902 
+
+  0x0000028a4f30e4a8: ;   {metadata({method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e4a8: 0600 0049 | baf8 244c | 648a 0200 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x0000028a4f30e4c0: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e4c0: ffff e839 
+
+  0x0000028a4f30e4c4: ; ImmutableOopMap {rdx=Oop r8=Oop r9=Oop rdi=Oop [152]=Oop [160]=Oop [168]=Oop }
+                      ;*synchronization entry
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@-1 (line 95)
+  0x0000028a4f30e4c4: 5f2b 07e9 | 72da ffff 
+
+  0x0000028a4f30e4cc: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e4cc: e82f f32a 
+
+  0x0000028a4f30e4d0: ; ImmutableOopMap {rdx=Oop rsi=Oop [152]=Oop [160]=Oop [168]=Oop }
+                      ;*invokevirtual get {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@4 (line 95)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e4d0: 07e8 2af3 
+
+  0x0000028a4f30e4d4: ; ImmutableOopMap {rdx=Oop rsi=Oop [152]=Oop [160]=Oop [168]=Oop }
+                      ;*invokevirtual set {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@17 (line 97)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e4d4: 2a07 e825 
+
+  0x0000028a4f30e4d8: ; ImmutableOopMap {rdx=Oop rsi=Oop [152]=Oop [160]=Oop [168]=Oop }
+                      ;*invokevirtual get {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@24 (line 98)
+  0x0000028a4f30e4d8: f32a 0748 
+
+  0x0000028a4f30e4dc: ;   {runtime_call throw_class_cast_exception Runtime1 stub}
+  0x0000028a4f30e4dc: 8904 24e8 
+
+  0x0000028a4f30e4e0: ; ImmutableOopMap {[152]=Oop [160]=Oop [168]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@27 (line 98)
+  0x0000028a4f30e4e0: 1c2f 2b07 
+
+  0x0000028a4f30e4e4: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e4e4: e817 f32a 
+
+  0x0000028a4f30e4e8: ; ImmutableOopMap {rsi=Oop [152]=Oop [160]=Oop [168]=Oop [176]=Oop }
+                      ;*invokeinterface isEmpty {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@39 (line 99)
+  0x0000028a4f30e4e8: 0748 8bd2 
+
+  0x0000028a4f30e4ec: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x0000028a4f30e4ec: e80f 052b 
+
+  0x0000028a4f30e4f0: ; ImmutableOopMap {rbx=Oop [152]=Oop [160]=Oop [168]=Oop [176]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@48 (line 103)
+  0x0000028a4f30e4f0: 07e9 37df 
+
+  0x0000028a4f30e4f4: ;   {metadata({method} {0x0000028a000ba318} 'iterator' '()Ljava/util/Iterator;' in 'java/util/ArrayList')}
+  0x0000028a4f30e4f4: ffff 49ba | 10a3 0b00 | 8a02 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x0000028a4f30e50c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e50c: ffe8 ee5e 
+
+  0x0000028a4f30e510: ; ImmutableOopMap {rbx=Oop [152]=Oop [160]=Oop }
+                      ;*synchronization entry
+                      ; - java.util.ArrayList::iterator@-1
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@73 (line 107)
+  0x0000028a4f30e510: 2b07 e991 | e0ff ff48 
+
+  0x0000028a4f30e518: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x0000028a4f30e518: 8bd2 e8e1 
+
+  0x0000028a4f30e51c: ; ImmutableOopMap {rbx=Oop [152]=Oop [160]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.ArrayList::iterator@0
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@73 (line 107)
+  0x0000028a4f30e51c: 042b 07e9 | d8e0 ffff 
+
+  0x0000028a4f30e524: ;   {metadata({method} {0x0000028a001832e8} '<init>' '(Ljava/util/ArrayList;)V' in 'java/util/ArrayList$Itr')}
+  0x0000028a4f30e524: 49ba e032 | 1800 8a02 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x0000028a4f30e538: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e538: ffff ffe8 
+
+  0x0000028a4f30e53c: ; ImmutableOopMap {rbx=Oop rax=Oop [152]=Oop [160]=Oop [192]=Oop }
+                      ;*synchronization entry
+                      ; - java.util.ArrayList$Itr::<init>@-1
+                      ; - java.util.ArrayList::iterator@5
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@73 (line 107)
+  0x0000028a4f30e53c: c05e 2b07 | e9fb e0ff 
+
+  0x0000028a4f30e544: ;   {metadata({method} {0x0000028a00474dc0} '<init>' '()V' in 'java/lang/Object')}
+  0x0000028a4f30e544: ff49 bab8 | 4d47 008a | 0200 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x0000028a4f30e55c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e55c: e89f 5e2b 
+
+  0x0000028a4f30e560: ; ImmutableOopMap {rbx=Oop rax=Oop [152]=Oop [160]=Oop [192]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.Object::<init>@-1
+                      ; - java.util.ArrayList$Itr::<init>@6
+                      ; - java.util.ArrayList::iterator@5
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@73 (line 107)
+  0x0000028a4f30e560: 07e9 32e1 
+
+  0x0000028a4f30e564: ;   {metadata({method} {0x0000028a00183238} 'hasNext' '()Z' in 'java/util/ArrayList$Itr')}
+  0x0000028a4f30e564: ffff 49ba | 3032 1800 | 8a02 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x0000028a4f30e57c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e57c: ffe8 7e5e 
+
+  0x0000028a4f30e580: ; ImmutableOopMap {rax=Oop [152]=Oop [160]=Oop [192]=Oop }
+                      ;*synchronization entry
+                      ; - java.util.ArrayList$Itr::hasNext@-1
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@385 (line 107)
+  0x0000028a4f30e580: 2b07 e9eb 
+
+  0x0000028a4f30e584: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e584: e1ff ffe8 
+
+  0x0000028a4f30e588: ; ImmutableOopMap {rax=Oop [152]=Oop [160]=Oop [192]=Oop }
+                      ;*getfield size {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.util.ArrayList$Itr::hasNext@8
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@385 (line 107)
+  0x0000028a4f30e588: 74f2 2a07 
+
+  0x0000028a4f30e58c: ;   {metadata({method} {0x0000028a644c2500} 'postFindLocalClass' '(Ljava/lang/String;Ljava/lang/Class;Lorg/eclipse/osgi/internal/loader/classpath/ClasspathManager;)V' in 'org/eclipse/osgi/internal/hooks/EclipseLazyStarter')}
+  0x0000028a4f30e58c: 49ba f824 | 4c64 8a02 | 0000 4c89 | 5424 0848 | c704 2486 
+
+  0x0000028a4f30e5a0: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e5a0: 0100 00e8 
+
+  0x0000028a4f30e5a4: ; ImmutableOopMap {rax=Oop [152]=Oop [160]=Oop [192]=Oop }
+                      ;*ifne {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@390 (line 107)
+  0x0000028a4f30e5a4: 585e 2b07 | e95b e2ff | ff48 8904 
+
+  0x0000028a4f30e5b0: ;   {runtime_call throw_class_cast_exception Runtime1 stub}
+  0x0000028a4f30e5b0: 24e8 4a2e 
+
+  0x0000028a4f30e5b4: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@90 (line 107)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e5b4: 2b07 e845 
+
+  0x0000028a4f30e5b8: ; ImmutableOopMap {rsi=Oop rdx=Oop rdi=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*invokeinterface get {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@101 (line 108)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e5b8: f22a 07e8 
+
+  0x0000028a4f30e5bc: ; ImmutableOopMap {rdx=Oop rsi=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*invokevirtual getConfiguration {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@113 (line 109)
+  0x0000028a4f30e5bc: 40f2 2a07 
+
+  0x0000028a4f30e5c0: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e5c0: e83b f22a 
+
+  0x0000028a4f30e5c4: ; ImmutableOopMap {rdx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*getfield throwErrorOnFailedStart {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@116 (line 109)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e5c4: 07e8 36f2 
+
+  0x0000028a4f30e5c8: ; ImmutableOopMap {rsi=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*invokevirtual getGeneration {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@144 (line 119)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e5c8: 2a07 e831 
+
+  0x0000028a4f30e5cc: ; ImmutableOopMap {rsi=Oop rbx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*invokevirtual getRevision {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@147 (line 119)
+                      ;   {metadata({method} {0x0000028a6456b628} 'getRevision' '()Lorg/eclipse/osgi/container/ModuleRevision;' in 'org/eclipse/osgi/storage/BundleInfo$Generation')}
+  0x0000028a4f30e5cc: f22a 0749 | ba20 b656 | 648a 0200 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x0000028a4f30e5e4: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e5e4: ffff e815 
+
+  0x0000028a4f30e5e8: ; ImmutableOopMap {rsi=Oop rbx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*synchronization entry
+                      ; - org.eclipse.osgi.storage.BundleInfo$Generation::getRevision@-1 (line 320)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@147 (line 119)
+  0x0000028a4f30e5e8: 5e2b 07e9 | eae5 ffff 
+
+  0x0000028a4f30e5f0: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e5f0: e80b f22a 
+
+  0x0000028a4f30e5f4: ; ImmutableOopMap {rsi=Oop rbx=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.storage.BundleInfo$Generation::getRevision@6 (line 320)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@147 (line 119)
+  0x0000028a4f30e5f4: 0748 8954 | 2408 4889 
+
+  0x0000028a4f30e5fc: ;   {runtime_call monitorenter_nofpu Runtime1 stub}
+  0x0000028a4f30e5fc: 3c24 e8fd 
+
+  0x0000028a4f30e600: ; ImmutableOopMap {rsi=Oop rbx=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [320]=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.storage.BundleInfo$Generation::getRevision@6 (line 320)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@147 (line 119)
+  0x0000028a4f30e600: 392b 07e9 | 0fe6 ffff | 488d 8424 | 3801 0000 | 4889 0424 
+
+  0x0000028a4f30e614: ;   {runtime_call monitorexit_nofpu Runtime1 stub}
+  0x0000028a4f30e614: e8e7 3f2b | 07e9 26e6 
+
+  0x0000028a4f30e61c: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e61c: ffff e8dd 
+
+  0x0000028a4f30e620: ; ImmutableOopMap {rsi=Oop rbx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*invokevirtual getRevisions {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@150 (line 119)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e620: f12a 07e8 
+
+  0x0000028a4f30e624: ; ImmutableOopMap {rsi=Oop rbx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*invokevirtual getModule {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@153 (line 119)
+  0x0000028a4f30e624: d8f1 2a07 
+
+  0x0000028a4f30e628: ;   {runtime_call new_object_array Runtime1 stub}
+  0x0000028a4f30e628: e8d3 0f2b 
+
+  0x0000028a4f30e62c: ; ImmutableOopMap {r13=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*anewarray {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@164 (line 122)
+  0x0000028a4f30e62c: 07e9 d7e6 
+
+  0x0000028a4f30e630: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e630: ffff e8c9 
+
+  0x0000028a4f30e634: ; ImmutableOopMap {r13=Oop rax=Oop r8=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@172 (line 122)
+  0x0000028a4f30e634: f12a 074c 
+
+  0x0000028a4f30e638: ;   {runtime_call throw_array_store_exception Runtime1 stub}
+  0x0000028a4f30e638: 8904 24e8 
+
+  0x0000028a4f30e63c: ; ImmutableOopMap {r13=Oop rax=Oop r8=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@172 (line 122)
+  0x0000028a4f30e63c: c027 2b07 
+
+  0x0000028a4f30e640: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e640: e8bb f12a 
+
+  0x0000028a4f30e644: ; ImmutableOopMap {rsi=Oop rax=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop }
+                      ;*invokevirtual getRevision {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@186 (line 124)
+                      ;   {metadata({method} {0x0000028a6456b628} 'getRevision' '()Lorg/eclipse/osgi/container/ModuleRevision;' in 'org/eclipse/osgi/storage/BundleInfo$Generation')}
+  0x0000028a4f30e644: 0749 ba20 | b656 648a | 0200 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x0000028a4f30e65c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e65c: e89f 5d2b 
+
+  0x0000028a4f30e660: ; ImmutableOopMap {rsi=Oop rax=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop }
+                      ;*synchronization entry
+                      ; - org.eclipse.osgi.storage.BundleInfo$Generation::getRevision@-1 (line 320)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@186 (line 124)
+  0x0000028a4f30e660: 07e9 c6e8 
+
+  0x0000028a4f30e664: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e664: ffff e895 
+
+  0x0000028a4f30e668: ; ImmutableOopMap {rsi=Oop rdx=Oop rdi=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop [224]=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.storage.BundleInfo$Generation::getRevision@6 (line 320)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@186 (line 124)
+  0x0000028a4f30e668: f12a 0748 | 897c 2408 | 4889 1c24 
+
+  0x0000028a4f30e674: ;   {runtime_call monitorenter_nofpu Runtime1 stub}
+  0x0000028a4f30e674: e887 392b 
+
+  0x0000028a4f30e678: ; ImmutableOopMap {rsi=Oop rdx=Oop rdi=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop [224]=Oop [320]=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.storage.BundleInfo$Generation::getRevision@6 (line 320)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@186 (line 124)
+  0x0000028a4f30e678: 07e9 f3e8 | ffff 488d | 8424 3801 | 0000 4889 
+
+  0x0000028a4f30e688: ;   {runtime_call monitorexit_nofpu Runtime1 stub}
+  0x0000028a4f30e688: 0424 e871 | 3f2b 07e9 | 0ae9 ffff 
+
+  0x0000028a4f30e694: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e694: e867 f12a 
+
+  0x0000028a4f30e698: ; ImmutableOopMap {rdx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop [224]=Oop }
+                      ;*invokevirtual getBundle {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@189 (line 124)
+                      ;   {metadata({method} {0x0000028a64631038} 'getBundle' '()Lorg/osgi/framework/Bundle;' in 'org/eclipse/osgi/container/ModuleRevision')}
+  0x0000028a4f30e698: 0749 ba30 | 1063 648a | 0200 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x0000028a4f30e6b0: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e6b0: e84b 5d2b 
+
+  0x0000028a4f30e6b4: ; ImmutableOopMap {rdx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop [224]=Oop }
+                      ;*synchronization entry
+                      ; - org.eclipse.osgi.container.ModuleRevision::getBundle@-1 (line 93)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@189 (line 124)
+  0x0000028a4f30e6b4: 07e9 23e9 
+
+  0x0000028a4f30e6b8: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e6b8: ffff e841 
+
+  0x0000028a4f30e6bc: ; ImmutableOopMap {rdx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop [224]=Oop }
+                      ;*invokevirtual getBundle {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.container.ModuleRevision::getBundle@4 (line 93)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@189 (line 124)
+                      ;   {metadata({method} {0x0000028a6462f5d8} 'getBundle' '()Lorg/osgi/framework/Bundle;' in 'org/eclipse/osgi/container/ModuleRevisions')}
+  0x0000028a4f30e6bc: f12a 0749 | bad0 f562 | 648a 0200 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x0000028a4f30e6d4: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e6d4: ffff e825 
+
+  0x0000028a4f30e6d8: ; ImmutableOopMap {rdx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop [224]=Oop }
+                      ;*synchronization entry
+                      ; - org.eclipse.osgi.container.ModuleRevisions::getBundle@-1 (line 57)
+                      ; - org.eclipse.osgi.container.ModuleRevision::getBundle@4 (line 93)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@189 (line 124)
+  0x0000028a4f30e6d8: 5d2b 07e9 | 3fe9 ffff 
+
+  0x0000028a4f30e6e0: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e6e0: e81b f12a 
+
+  0x0000028a4f30e6e4: ; ImmutableOopMap {rdx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [208]=Oop [224]=Oop }
+                      ;*invokevirtual getBundle {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.container.ModuleRevisions::getBundle@4 (line 57)
+                      ; - org.eclipse.osgi.container.ModuleRevision::getBundle@4 (line 93)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@189 (line 124)
+                      ;   {oop(nullptr)}
+  0x0000028a4f30e6e4: 0748 bb00 | 0000 0000 | 0000 0050 | 5348 8b5b | 1057 5652 | 5141 5041 | 5141 5241 | 5348 83ec 
+  0x0000028a4f30e704: 2040 f6c4 | 0f0f 8419 | 0000 0048 
+
+  0x0000028a4f30e710: ;   {runtime_call}
+  0x0000028a4f30e710: 83ec 0848 | b8a0 a085 | a8fa 7f00 | 00ff d048 | 83c4 08e9 | 0c00 0000 
+
+  0x0000028a4f30e728: ;   {runtime_call}
+  0x0000028a4f30e728: 48b8 a0a0 | 85a8 fa7f | 0000 ffd0 | 4883 c420 | 415b 415a | 4159 4158 | 595a 5e5f | 483b 8338 
+  0x0000028a4f30e748: 0100 005b | 580f 850a | 0000 00e9 | 8aea ffff | b800 786e 
+
+  0x0000028a4f30e75c: ;   {runtime_call load_mirror_patching Runtime1 stub}
+  0x0000028a4f30e75c: 0ae8 9e50 
+
+  0x0000028a4f30e760: ; ImmutableOopMap {r8=Oop r13=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*getstatic ECLIPSE_CLASSLOADER_CONCURRENT_STARTUP {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@204 (line 126)
+  0x0000028a4f30e760: 2b07 e971 
+
+  0x0000028a4f30e764: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e764: eaff ffe8 
+
+  0x0000028a4f30e768: ; ImmutableOopMap {r8=Oop r13=Oop rbx=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*getstatic ECLIPSE_CLASSLOADER_CONCURRENT_STARTUP {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@204 (line 126)
+  0x0000028a4f30e768: 94f0 2a07 | 448b 8b00 | 0000 00b8 | 000c 0507 
+
+  0x0000028a4f30e778: ;   {runtime_call access_field_patching Runtime1 stub}
+  0x0000028a4f30e778: e883 472b 
+
+  0x0000028a4f30e77c: ; ImmutableOopMap {r8=Oop r13=Oop rbx=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*getstatic ECLIPSE_CLASSLOADER_CONCURRENT_STARTUP {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@204 (line 126)
+  0x0000028a4f30e77c: 07e9 66ea 
+
+  0x0000028a4f30e780: ;   {runtime_call new_object_array Runtime1 stub}
+  0x0000028a4f30e780: ffff e879 
+
+  0x0000028a4f30e784: ; ImmutableOopMap {r8=Oop r13=Oop r9=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*anewarray {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@208 (line 126)
+  0x0000028a4f30e784: 0e2b 07e9 | f1ea ffff 
+
+  0x0000028a4f30e78c: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e78c: e86f f02a 
+
+  0x0000028a4f30e790: ; ImmutableOopMap {r8=Oop r13=Oop r9=Oop rax=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@216 (line 126)
+  0x0000028a4f30e790: 0748 8914 
+
+  0x0000028a4f30e794: ;   {runtime_call throw_array_store_exception Runtime1 stub}
+  0x0000028a4f30e794: 24e8 6626 
+
+  0x0000028a4f30e798: ; ImmutableOopMap {r8=Oop r13=Oop r9=Oop rax=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@216 (line 126)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e798: 2b07 e861 
+
+  0x0000028a4f30e79c: ; ImmutableOopMap {r8=Oop r13=Oop r9=Oop rax=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@220 (line 126)
+  0x0000028a4f30e79c: f02a 074c 
+
+  0x0000028a4f30e7a0: ;   {runtime_call throw_array_store_exception Runtime1 stub}
+  0x0000028a4f30e7a0: 8904 24e8 
+
+  0x0000028a4f30e7a4: ; ImmutableOopMap {r8=Oop r13=Oop r9=Oop rax=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@220 (line 126)
+  0x0000028a4f30e7a4: 5826 2b07 
+
+  0x0000028a4f30e7a8: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e7a8: e853 f02a 
+
+  0x0000028a4f30e7ac: ; ImmutableOopMap {r8=Oop r13=Oop r9=Oop rax=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*invokevirtual getStateChangeOwner {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@225 (line 127)
+                      ;   {metadata({method} {0x0000028a6459fc60} 'getStateChangeOwner' '()Ljava/lang/Thread;' in 'org/eclipse/osgi/container/Module')}
+  0x0000028a4f30e7ac: 0749 ba58 | fc59 648a | 0200 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x0000028a4f30e7c4: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e7c4: e837 5c2b 
+
+  0x0000028a4f30e7c8: ; ImmutableOopMap {r8=Oop r13=Oop r9=Oop rax=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*synchronization entry
+                      ; - org.eclipse.osgi.container.Module::getStateChangeOwner@-1 (line 416)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@225 (line 127)
+  0x0000028a4f30e7c8: 07e9 67ed 
+
+  0x0000028a4f30e7cc: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e7cc: ffff e82d 
+
+  0x0000028a4f30e7d0: ; ImmutableOopMap {r8=Oop r9=Oop rax=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*invokevirtual getOwner {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.container.Module::getStateChangeOwner@4 (line 416)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@225 (line 127)
+                      ;   {metadata({method} {0x0000028a6462ec68} 'getOwner' '()Ljava/lang/Thread;' in 'org/eclipse/osgi/internal/container/EquinoxReentrantLock')}
+  0x0000028a4f30e7d0: f02a 0749 | ba60 ec62 | 648a 0200 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x0000028a4f30e7e8: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e7e8: ffff e811 
+
+  0x0000028a4f30e7ec: ; ImmutableOopMap {r8=Oop r9=Oop rax=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*synchronization entry
+                      ; - org.eclipse.osgi.internal.container.EquinoxReentrantLock::getOwner@-1 (line 26)
+                      ; - org.eclipse.osgi.container.Module::getStateChangeOwner@4 (line 416)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@225 (line 127)
+  0x0000028a4f30e7ec: 5c2b 07e9 | 84ed ffff 
+
+  0x0000028a4f30e7f4: ;   {metadata({method} {0x0000028a00179418} 'getOwner' '()Ljava/lang/Thread;' in 'java/util/concurrent/locks/ReentrantLock')}
+  0x0000028a4f30e7f4: 49ba 1094 | 1700 8a02 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x0000028a4f30e808: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e808: ffff ffe8 
+
+  0x0000028a4f30e80c: ; ImmutableOopMap {r8=Oop r9=Oop rax=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*synchronization entry
+                      ; - java.util.concurrent.locks.ReentrantLock::getOwner@-1
+                      ; - org.eclipse.osgi.internal.container.EquinoxReentrantLock::getOwner@1 (line 26)
+                      ; - org.eclipse.osgi.container.Module::getStateChangeOwner@4 (line 416)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@225 (line 127)
+  0x0000028a4f30e80c: f05b 2b07 | e99f edff 
+
+  0x0000028a4f30e814: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e814: ffe8 e6ef 
+
+  0x0000028a4f30e818: ; ImmutableOopMap {r8=Oop r9=Oop rax=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*invokevirtual getOwner {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.concurrent.locks.ReentrantLock::getOwner@4
+                      ; - org.eclipse.osgi.internal.container.EquinoxReentrantLock::getOwner@1 (line 26)
+                      ; - org.eclipse.osgi.container.Module::getStateChangeOwner@4 (line 416)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@225 (line 127)
+                      ;   {metadata({method} {0x0000028a001ad388} 'getOwner' '()Ljava/lang/Thread;' in 'java/util/concurrent/locks/ReentrantLock$Sync')}
+  0x0000028a4f30e818: 2a07 49ba | 80d3 1a00 | 8a02 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x0000028a4f30e830: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e830: ffe8 ca5b 
+
+  0x0000028a4f30e834: ; ImmutableOopMap {r8=Oop r9=Oop rax=Oop rdx=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop }
+                      ;*synchronization entry
+                      ; - java.util.concurrent.locks.ReentrantLock$Sync::getOwner@-1
+                      ; - java.util.concurrent.locks.ReentrantLock::getOwner@4
+                      ; - org.eclipse.osgi.internal.container.EquinoxReentrantLock::getOwner@1 (line 26)
+                      ; - org.eclipse.osgi.container.Module::getStateChangeOwner@4 (line 416)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@225 (line 127)
+  0x0000028a4f30e834: 2b07 e9bb 
+
+  0x0000028a4f30e838: ;   {oop(nullptr)}
+  0x0000028a4f30e838: edff ff48 | be00 0000 | 0000 0000 | 0050 5348 | 8b5e 1057 | 5652 5141 | 5041 5141 | 5241 5348 
+  0x0000028a4f30e858: 83ec 2040 | f6c4 0f0f | 8419 0000 | 0048 83ec 
+
+  0x0000028a4f30e868: ;   {runtime_call}
+  0x0000028a4f30e868: 0848 b8a0 | a085 a8fa | 7f00 00ff | d048 83c4 | 08e9 0c00 
+
+  0x0000028a4f30e87c: ;   {runtime_call}
+  0x0000028a4f30e87c: 0000 48b8 | a0a0 85a8 | fa7f 0000 | ffd0 4883 | c420 415b | 415a 4159 | 4158 595a | 5e5f 483b 
+  0x0000028a4f30e89c: 8338 0100 | 005b 580f | 850a 0000 | 00e9 f4ed | ffff b800 
+
+  0x0000028a4f30e8b0: ;   {runtime_call load_mirror_patching Runtime1 stub}
+  0x0000028a4f30e8b0: 786e 0ae8 
+
+  0x0000028a4f30e8b4: ; ImmutableOopMap {rax=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop }
+                      ;*getstatic ECLIPSE_CLASSLOADER_ACTIVATION {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@272 (line 131)
+  0x0000028a4f30e8b4: 484f 2b07 | e9db edff 
+
+  0x0000028a4f30e8bc: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e8bc: ffe8 3eef 
+
+  0x0000028a4f30e8c0: ; ImmutableOopMap {rax=Oop rsi=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop }
+                      ;*getstatic ECLIPSE_CLASSLOADER_ACTIVATION {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@272 (line 131)
+  0x0000028a4f30e8c0: 2a07 8bb6 | 0000 0000 | b800 0b05 
+
+  0x0000028a4f30e8cc: ;   {runtime_call access_field_patching Runtime1 stub}
+  0x0000028a4f30e8cc: 06e8 2e46 
+
+  0x0000028a4f30e8d0: ; ImmutableOopMap {rax=Oop rsi=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop }
+                      ;*getstatic ECLIPSE_CLASSLOADER_ACTIVATION {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@272 (line 131)
+  0x0000028a4f30e8d0: 2b07 e9d1 
+
+  0x0000028a4f30e8d4: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e8d4: edff ffe8 
+
+  0x0000028a4f30e8d8: ; ImmutableOopMap {rax=Oop rsi=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop }
+                      ;*invokeinterface getSymbolicName {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@277 (line 131)
+  0x0000028a4f30e8d8: 24ef 2a07 
+
+  0x0000028a4f30e8dc: ;   {metadata(nullptr)}
+  0x0000028a4f30e8dc: 48ba 0000 | 0000 0000 | 0000 b800 
+
+  0x0000028a4f30e8e8: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x0000028a4f30e8e8: 0f05 0ae8 
+
+  0x0000028a4f30e8ec: ; ImmutableOopMap {rax=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop }
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@297 (line 133)
+  0x0000028a4f30e8ec: 904a 2b07 | e983 efff | ff48 8bd2 
+
+  0x0000028a4f30e8f8: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x0000028a4f30e8f8: e803 012b 
+
+  0x0000028a4f30e8fc: ; ImmutableOopMap {rbx=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@297 (line 133)
+  0x0000028a4f30e8fc: 07e9 d1ef 
+
+  0x0000028a4f30e900: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e900: ffff e8f9 
+
+  0x0000028a4f30e904: ; ImmutableOopMap {rdx=Oop rsi=Oop [152]=Oop [160]=Oop [192]=Oop [200]=Oop [224]=Oop [232]=Oop [256]=Oop [264]=Oop }
+                      ;*invokeinterface put {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@318 (line 134)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e904: ee2a 07e8 
+
+  0x0000028a4f30e908: ; ImmutableOopMap {rdx=Oop rsi=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [256]=Oop [264]=Oop }
+                      ;*invokevirtual getConfiguration {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@328 (line 135)
+  0x0000028a4f30e908: f4ee 2a07 
+
+  0x0000028a4f30e90c: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e90c: e8ef ee2a 
+
+  0x0000028a4f30e910: ; ImmutableOopMap {rdx=Oop rsi=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [256]=Oop [264]=Oop }
+                      ;*getfield throwErrorOnFailedStart {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@331 (line 135)
+                      ;   {metadata({method} {0x0000028a644a2358} 'getEventPublisher' '()Lorg/eclipse/osgi/internal/framework/EquinoxEventPublisher;' in 'org/eclipse/osgi/internal/framework/EquinoxContainer')}
+  0x0000028a4f30e910: 0749 ba50 | 234a 648a | 0200 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x0000028a4f30e928: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000028a4f30e928: e8d3 5a2b 
+
+  0x0000028a4f30e92c: ; ImmutableOopMap {rdx=Oop rsi=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [264]=Oop }
+                      ;*synchronization entry
+                      ; - org.eclipse.osgi.internal.framework.EquinoxContainer::getEventPublisher@-1 (line 275)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@363 (line 139)
+  0x0000028a4f30e92c: 07e9 68f1 
+
+  0x0000028a4f30e930: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e930: ffff e8c9 
+
+  0x0000028a4f30e934: ; ImmutableOopMap {rdx=Oop rsi=Oop rdi=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [264]=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.framework.EquinoxContainer::getEventPublisher@6 (line 275)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@363 (line 139)
+  0x0000028a4f30e934: ee2a 0748 | 897c 2408 | 4889 0c24 
+
+  0x0000028a4f30e940: ;   {runtime_call monitorenter_nofpu Runtime1 stub}
+  0x0000028a4f30e940: e8bb 362b 
+
+  0x0000028a4f30e944: ; ImmutableOopMap {rdx=Oop rsi=Oop rdi=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [264]=Oop [320]=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.framework.EquinoxContainer::getEventPublisher@6 (line 275)
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@363 (line 139)
+  0x0000028a4f30e944: 07e9 8df1 | ffff 488d | 8424 3801 | 0000 4889 
+
+  0x0000028a4f30e954: ;   {runtime_call monitorexit_nofpu Runtime1 stub}
+  0x0000028a4f30e954: 0424 e8a5 | 3c2b 07e9 | a4f1 ffff 
+
+  0x0000028a4f30e960: ;   {metadata(nullptr)}
+  0x0000028a4f30e960: 48ba 0000 | 0000 0000 | 0000 b800 
+
+  0x0000028a4f30e96c: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x0000028a4f30e96c: 0f05 0ae8 
+
+  0x0000028a4f30e970: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [264]=Oop [272]=Oop }
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@369 (line 140)
+  0x0000028a4f30e970: 0c4a 2b07 | e9a7 f1ff 
+
+  0x0000028a4f30e978: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e978: ffe8 82ee 
+
+  0x0000028a4f30e97c: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [264]=Oop [272]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@369 (line 140)
+  0x0000028a4f30e97c: 2a07 488b 
+
+  0x0000028a4f30e980: ;   {runtime_call fast_new_instance_init_check Runtime1 stub}
+  0x0000028a4f30e980: d2e8 7a03 
+
+  0x0000028a4f30e984: ; ImmutableOopMap {[152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [264]=Oop [272]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@369 (line 140)
+  0x0000028a4f30e984: 2b07 e9fa 
+
+  0x0000028a4f30e988: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e988: f1ff ffe8 
+
+  0x0000028a4f30e98c: ; ImmutableOopMap {rbx=Oop [152]=Oop [160]=Oop [192]=Oop [232]=Oop [280]=Oop }
+                      ;*invokevirtual publishFrameworkEvent {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@380 (line 139)
+  0x0000028a4f30e98c: 70ee 2a07 
+
+  0x0000028a4f30e990: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e990: e86b ee2a 
+
+  0x0000028a4f30e994: ; ImmutableOopMap {rdi=Oop rax=Oop rsi=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [304]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@228 (line 127)
+  0x0000028a4f30e994: 0748 8934 
+
+  0x0000028a4f30e998: ;   {runtime_call throw_array_store_exception Runtime1 stub}
+  0x0000028a4f30e998: 24e8 6224 
+
+  0x0000028a4f30e99c: ; ImmutableOopMap {rdi=Oop rax=Oop rsi=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [304]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@228 (line 127)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e99c: 2b07 e85d 
+
+  0x0000028a4f30e9a0: ; ImmutableOopMap {rdi=Oop rax=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [304]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@233 (line 127)
+  0x0000028a4f30e9a0: ee2a 0748 
+
+  0x0000028a4f30e9a4: ;   {runtime_call throw_array_store_exception Runtime1 stub}
+  0x0000028a4f30e9a4: 893c 24e8 
+
+  0x0000028a4f30e9a8: ; ImmutableOopMap {rdi=Oop rax=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [232]=Oop [304]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@233 (line 127)
+  0x0000028a4f30e9a8: 5424 2b07 
+
+  0x0000028a4f30e9ac: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e9ac: e84f ee2a 
+
+  0x0000028a4f30e9b0: ; ImmutableOopMap {rax=Oop r8=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [304]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@245 (line 127)
+  0x0000028a4f30e9b0: 0748 8904 
+
+  0x0000028a4f30e9b4: ;   {runtime_call throw_array_store_exception Runtime1 stub}
+  0x0000028a4f30e9b4: 24e8 4624 
+
+  0x0000028a4f30e9b8: ; ImmutableOopMap {rax=Oop r8=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop [304]=Oop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@245 (line 127)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e9b8: 2b07 e841 
+
+  0x0000028a4f30e9bc: ; ImmutableOopMap {rax=Oop rdx=Oop r8=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop }
+                      ;*invokevirtual getLogServices {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@255 (line 128)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30e9bc: ee2a 07e8 
+
+  0x0000028a4f30e9c0: ; ImmutableOopMap {rax=Oop rdx=Oop rbx=Oop [152]=Oop [160]=Oop [192]=Oop [224]=Oop }
+                      ;*invokevirtual log {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@266 (line 128)
+  0x0000028a4f30e9c0: 3cee 2a07 
+
+  0x0000028a4f30e9c4: ;   {internal_word}
+  0x0000028a4f30e9c4: 49ba 18e1 | 304f 8a02 | 0000 4d89 | 9768 0400 
+
+  0x0000028a4f30e9d4: ;   {runtime_call SafepointBlob}
+  0x0000028a4f30e9d4: 00e9 2661 
+
+  0x0000028a4f30e9d8: ;   {internal_word}
+  0x0000028a4f30e9d8: 2007 49ba | 2ee1 304f | 8a02 0000 | 4d89 9768 
+
+  0x0000028a4f30e9e8: ;   {runtime_call SafepointBlob}
+  0x0000028a4f30e9e8: 0400 00e9 | 1061 2007 
+
+  0x0000028a4f30e9f0: ;   {internal_word}
+  0x0000028a4f30e9f0: 49ba 44e1 | 304f 8a02 | 0000 4d89 | 9768 0400 
+
+  0x0000028a4f30ea00: ;   {runtime_call SafepointBlob}
+  0x0000028a4f30ea00: 00e9 fa60 
+
+  0x0000028a4f30ea04: ;   {internal_word}
+  0x0000028a4f30ea04: 2007 49ba | 5ae1 304f | 8a02 0000 | 4d89 9768 
+
+  0x0000028a4f30ea14: ;   {runtime_call SafepointBlob}
+  0x0000028a4f30ea14: 0400 00e9 | e460 2007 
+
+  0x0000028a4f30ea1c: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30ea1c: e8df ed2a 
+
+  0x0000028a4f30ea20: ; ImmutableOopMap {rax=Oop rcx=Oop rdx=Oop [256]=Oop }
+                      ;*invokevirtual log {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@353 (line 136)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30ea20: 07e8 daed 
+
+  0x0000028a4f30ea24: ; ImmutableOopMap {rsi=Oop rdx=Oop [200]=Oop }
+                      ;*invokeinterface get {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@128 (line 110)
+  0x0000028a4f30ea24: 2a07 4889 
+
+  0x0000028a4f30ea28: ;   {runtime_call throw_class_cast_exception Runtime1 stub}
+  0x0000028a4f30ea28: 0424 e8d1 
+
+  0x0000028a4f30ea2c: ; ImmutableOopMap {}
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@133 (line 110)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000028a4f30ea2c: 292b 07e8 
+
+  0x0000028a4f30ea30: ; ImmutableOopMap {rax=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.eclipse.osgi.internal.hooks.EclipseLazyStarter::postFindLocalClass@136 (line 110)
+  0x0000028a4f30ea30: cced 2a07 | 488d 8424 | 3801 0000 | 4889 0424 
+
+  0x0000028a4f30ea40: ;   {runtime_call monitorexit_nofpu Runtime1 stub}
+  0x0000028a4f30ea40: e8bb 3b2b | 07e9 b9f9 | ffff 488d | 8424 3801 | 0000 4889 
+
+  0x0000028a4f30ea54: ;   {runtime_call monitorexit_nofpu Runtime1 stub}
+  0x0000028a4f30ea54: 0424 e8a5 | 3b2b 07e9 | f3f9 ffff | 488d 8424 | 3801 0000 | 4889 0424 
+
+  0x0000028a4f30ea6c: ;   {runtime_call monitorexit_nofpu Runtime1 stub}
+  0x0000028a4f30ea6c: e88f 3b2b | 07e9 2dfa | ffff 4c89 | ac24 d000 | 0000 e91e | e4ff ff4c | 89ac 24d0 | 0000 00e9 
+  0x0000028a4f30ea8c: 11e4 ffff | 498b 8700 | 0500 0049 | c787 0005 | 0000 0000 | 0000 49c7 | 8708 0500 | 0000 0000 
+  0x0000028a4f30eaac: 0048 81c4 | 5001 0000 
+
+  0x0000028a4f30eab4: ;   {runtime_call unwind_exception Runtime1 stub}
+  0x0000028a4f30eab4: 5de9 46de | 2a07 f4f4 | f4f4 f4f4 
+[Stub Code]
+  0x0000028a4f30eac0: ;   {no_reloc}
+  0x0000028a4f30eac0: 0f1f 4400 
+
+  0x0000028a4f30eac4: ;   {static_stub}
+  0x0000028a4f30eac4: 0048 bb00 | 0000 0000 
+
+  0x0000028a4f30eacc: ;   {runtime_call nmethod}
+  0x0000028a4f30eacc: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30ead4: ;   {static_stub}
+  0x0000028a4f30ead4: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eadc: ;   {runtime_call nmethod}
+  0x0000028a4f30eadc: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eae4: ;   {static_stub}
+  0x0000028a4f30eae4: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eaec: ;   {runtime_call nmethod}
+  0x0000028a4f30eaec: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eaf4: ;   {static_stub}
+  0x0000028a4f30eaf4: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eafc: ;   {runtime_call nmethod}
+  0x0000028a4f30eafc: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eb04: ;   {static_stub}
+  0x0000028a4f30eb04: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eb0c: ;   {runtime_call nmethod}
+  0x0000028a4f30eb0c: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eb14: ;   {static_stub}
+  0x0000028a4f30eb14: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eb1c: ;   {runtime_call nmethod}
+  0x0000028a4f30eb1c: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eb24: ;   {static_stub}
+  0x0000028a4f30eb24: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eb2c: ;   {runtime_call nmethod}
+  0x0000028a4f30eb2c: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eb34: ;   {static_stub}
+  0x0000028a4f30eb34: 9048 bb98 | e74a 648a 
+
+  0x0000028a4f30eb3c: ;   {runtime_call I2C/C2I adapters}
+  0x0000028a4f30eb3c: 0200 00e9 | 27c5 1f07 
+
+  0x0000028a4f30eb44: ;   {static_stub}
+  0x0000028a4f30eb44: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eb4c: ;   {runtime_call nmethod}
+  0x0000028a4f30eb4c: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eb54: ;   {static_stub}
+  0x0000028a4f30eb54: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eb5c: ;   {runtime_call nmethod}
+  0x0000028a4f30eb5c: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eb64: ;   {static_stub}
+  0x0000028a4f30eb64: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eb6c: ;   {runtime_call nmethod}
+  0x0000028a4f30eb6c: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eb74: ;   {static_stub}
+  0x0000028a4f30eb74: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eb7c: ;   {runtime_call nmethod}
+  0x0000028a4f30eb7c: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eb84: ;   {static_stub}
+  0x0000028a4f30eb84: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eb8c: ;   {runtime_call nmethod}
+  0x0000028a4f30eb8c: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eb94: ;   {static_stub}
+  0x0000028a4f30eb94: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30eb9c: ;   {runtime_call nmethod}
+  0x0000028a4f30eb9c: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30eba4: ;   {static_stub}
+  0x0000028a4f30eba4: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30ebac: ;   {runtime_call nmethod}
+  0x0000028a4f30ebac: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30ebb4: ;   {static_stub}
+  0x0000028a4f30ebb4: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30ebbc: ;   {runtime_call nmethod}
+  0x0000028a4f30ebbc: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30ebc4: ;   {static_stub}
+  0x0000028a4f30ebc4: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30ebcc: ;   {runtime_call nmethod}
+  0x0000028a4f30ebcc: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30ebd4: ;   {static_stub}
+  0x0000028a4f30ebd4: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30ebdc: ;   {runtime_call nmethod}
+  0x0000028a4f30ebdc: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30ebe4: ;   {static_stub}
+  0x0000028a4f30ebe4: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30ebec: ;   {runtime_call nmethod}
+  0x0000028a4f30ebec: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30ebf4: ;   {static_stub}
+  0x0000028a4f30ebf4: 9048 bb00 | 0000 0000 
+
+  0x0000028a4f30ebfc: ;   {runtime_call nmethod}
+  0x0000028a4f30ebfc: 0000 00e9 | fbff ffff 
+
+  0x0000028a4f30ec04: ;   {static_stub}
+  0x0000028a4f30ec04: 48bb 0000 | 0000 0000 
+
+  0x0000028a4f30ec0c: ;   {runtime_call nmethod}
+  0x0000028a4f30ec0c: 0000 e9fb 
+
+  0x0000028a4f30ec10: ;   {static_stub}
+  0x0000028a4f30ec10: ffff ff48 | bb00 0000 | 0000 0000 
+
+  0x0000028a4f30ec1c: ;   {runtime_call nmethod}
+  0x0000028a4f30ec1c: 00e9 fbff 
+
+  0x0000028a4f30ec20: ;   {static_stub}
+  0x0000028a4f30ec20: ffff 48bb | 0000 0000 | 0000 0000 
+
+  0x0000028a4f30ec2c: ;   {runtime_call nmethod}
+  0x0000028a4f30ec2c: e9fb ffff 
+
+  0x0000028a4f30ec30: ;   {static_stub}
+  0x0000028a4f30ec30: ff48 bbc8 | af0b 008a 
+
+  0x0000028a4f30ec38: ;   {runtime_call I2C/C2I adapters}
+  0x0000028a4f30ec38: 0200 00e9 | 274b 2007 
+[Exception Handler]
+  0x0000028a4f30ec40: ;   {runtime_call handle_exception_from_callee Runtime1 stub}
+  0x0000028a4f30ec40: e8bb 1b2b 
+
+  0x0000028a4f30ec44: ;   {external_word}
+  0x0000028a4f30ec44: 0748 b940 | 5325 a9fa | 7f00 0048 
+
+  0x0000028a4f30ec50: ;   {runtime_call}
+  0x0000028a4f30ec50: 83e4 f048 | b8b0 c3e7 | a8fa 7f00 | 00ff d0f4 
+[Deopt Handler Code]
+  0x0000028a4f30ec60: ;   {section_word}
+  0x0000028a4f30ec60: 49ba 60ec | 304f 8a02 | 0000 4152 
+
+  0x0000028a4f30ec6c: ;   {runtime_call DeoptimizationBlob}
+  0x0000028a4f30ec6c: e92f 5120 | 07f4 f4f4 | f4f4 f4f4 
+[/MachCode]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x0000028a68cb78b0, length=18, elements={
+0x0000028a4bd8d810, 0x0000028a4bcfd7d0, 0x0000028a4bcfe790, 0x0000028a4bd12490,
+0x0000028a4bd133d0, 0x0000028a4bd14080, 0x0000028a4bd16e70, 0x0000028a4bd21c90,
+0x0000028a4bd27b70, 0x0000028a681cf2f0, 0x0000028a681e9170, 0x0000028a683ea9f0,
+0x0000028a68dc83f0, 0x0000028a68df1aa0, 0x0000028a68df23e0, 0x0000028a689688e0,
+0x0000028a68bd5a40, 0x0000028a68ef5430
+}
+
+Java Threads: ( => current thread )
+  0x0000028a4bd8d810 JavaThread "main"                              [_thread_blocked, id=1940, stack(0x000000e44c300000,0x000000e44c400000) (1024K)]
+  0x0000028a4bcfd7d0 JavaThread "Reference Handler"          daemon [_thread_blocked, id=4160, stack(0x000000e44c700000,0x000000e44c800000) (1024K)]
+  0x0000028a4bcfe790 JavaThread "Finalizer"                  daemon [_thread_blocked, id=7664, stack(0x000000e44c800000,0x000000e44c900000) (1024K)]
+  0x0000028a4bd12490 JavaThread "Signal Dispatcher"          daemon [_thread_blocked, id=17204, stack(0x000000e44c900000,0x000000e44ca00000) (1024K)]
+  0x0000028a4bd133d0 JavaThread "Attach Listener"            daemon [_thread_blocked, id=4412, stack(0x000000e44ca00000,0x000000e44cb00000) (1024K)]
+  0x0000028a4bd14080 JavaThread "Service Thread"             daemon [_thread_blocked, id=16656, stack(0x000000e44cb00000,0x000000e44cc00000) (1024K)]
+  0x0000028a4bd16e70 JavaThread "Monitor Deflation Thread"   daemon [_thread_blocked, id=3284, stack(0x000000e44cc00000,0x000000e44cd00000) (1024K)]
+  0x0000028a4bd21c90 JavaThread "C2 CompilerThread0"         daemon [_thread_blocked, id=7104, stack(0x000000e44cd00000,0x000000e44ce00000) (1024K)]
+  0x0000028a4bd27b70 JavaThread "C1 CompilerThread0"         daemon [_thread_blocked, id=5036, stack(0x000000e44ce00000,0x000000e44cf00000) (1024K)]
+  0x0000028a681cf2f0 JavaThread "C2 CompilerThread1"         daemon [_thread_blocked, id=5796, stack(0x000000e44cf00000,0x000000e44d000000) (1024K)]
+  0x0000028a681e9170 JavaThread "Common-Cleaner"             daemon [_thread_blocked, id=15112, stack(0x000000e44d000000,0x000000e44d100000) (1024K)]
+  0x0000028a683ea9f0 JavaThread "Notification Thread"        daemon [_thread_blocked, id=16816, stack(0x000000e44d100000,0x000000e44d200000) (1024K)]
+  0x0000028a68dc83f0 JavaThread "Active Thread: Equinox Container: a5c3c4b8-63e0-484a-aafa-2344e27fa391"        [_thread_blocked, id=740, stack(0x000000e44d900000,0x000000e44da00000) (1024K)]
+  0x0000028a68df1aa0 JavaThread "Framework Event Dispatcher: Equinox Container: a5c3c4b8-63e0-484a-aafa-2344e27fa391" daemon [_thread_blocked, id=3808, stack(0x000000e44da00000,0x000000e44db00000) (1024K)]
+=>0x0000028a68df23e0 JavaThread "Start Level: Equinox Container: a5c3c4b8-63e0-484a-aafa-2344e27fa391" daemon [_thread_in_vm, id=14720, stack(0x000000e44db00000,0x000000e44dc00000) (1024K)]
+  0x0000028a689688e0 JavaThread "SCR Component Actor"        daemon [_thread_blocked, id=9728, stack(0x000000e44dd00000,0x000000e44de00000) (1024K)]
+  0x0000028a68bd5a40 JavaThread "C2 CompilerThread2"         daemon [_thread_blocked, id=11056, stack(0x000000e44d200000,0x000000e44d300000) (1024K)]
+  0x0000028a68ef5430 JavaThread "Worker-JM"                         [_thread_blocked, id=10048, stack(0x000000e44de00000,0x000000e44df00000) (1024K)]
+Total: 18
+
+Other Threads:
+  0x0000028a4be4e980 VMThread "VM Thread"                           [id=5968, stack(0x000000e44c600000,0x000000e44c700000) (1024K)]
+  0x0000028a4bc1ca00 WatcherThread "VM Periodic Task Thread"        [id=8724, stack(0x000000e44c500000,0x000000e44c600000) (1024K)]
+  0x0000028a498fd1a0 WorkerThread "GC Thread#0"                     [id=8468, stack(0x000000e44c400000,0x000000e44c500000) (1024K)]
+  0x0000028a68a303c0 WorkerThread "GC Thread#1"                     [id=3012, stack(0x000000e44d300000,0x000000e44d400000) (1024K)]
+  0x0000028a685f5160 WorkerThread "GC Thread#2"                     [id=7656, stack(0x000000e44d400000,0x000000e44d500000) (1024K)]
+  0x0000028a685f5510 WorkerThread "GC Thread#3"                     [id=14060, stack(0x000000e44d500000,0x000000e44d600000) (1024K)]
+  0x0000028a685ad4b0 WorkerThread "GC Thread#4"                     [id=15896, stack(0x000000e44d600000,0x000000e44d700000) (1024K)]
+  0x0000028a685ad860 WorkerThread "GC Thread#5"                     [id=16004, stack(0x000000e44d700000,0x000000e44d800000) (1024K)]
+  0x0000028a685adc10 WorkerThread "GC Thread#6"                     [id=14316, stack(0x000000e44d800000,0x000000e44d900000) (1024K)]
+  0x0000028a68992a40 WorkerThread "GC Thread#7"                     [id=17340, stack(0x000000e44dc00000,0x000000e44dd00000) (1024K)]
+Total: 10
+
+Threads with active compile tasks:
+Total: 0
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ffaa950c4e0] Metaspace_lock - owner thread: 0x0000028a68df23e0
+
+Heap address: 0x0000000080000000, size: 2048 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x0000028a00000000-0x0000028a00ba0000-0x0000028a00ba0000), size 12189696, SharedBaseAddress: 0x0000028a00000000, ArchiveRelocationMode: 1.
+Compressed class space mapped at: 0x0000028a01000000-0x0000028a41000000, reserved size: 1073741824
+Narrow klass base: 0x0000028a00000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+
+GC Precious Log:
+ CardTable entry size: 512
+ CPUs: 8 total, 8 available
+ Memory: 7931M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (32-bit)
+ Alignments: Space 512K, Generation 512K, Heap 2M
+ Heap Min Capacity: 100M
+ Heap Initial Capacity: 100M
+ Heap Max Capacity: 2G
+ Pre-touch: Disabled
+ Parallel Workers: 8
+
+Heap:
+ PSYoungGen      total 29696K, used 26197K [0x00000000d5580000, 0x00000000d7680000, 0x0000000100000000)
+  eden space 25600K, 86% used [0x00000000d5580000,0x00000000d6b1a798,0x00000000d6e80000)
+  from space 4096K, 99% used [0x00000000d7280000,0x00000000d767aff8,0x00000000d7680000)
+  to   space 4096K, 0% used [0x00000000d6e80000,0x00000000d6e80000,0x00000000d7280000)
+ ParOldGen       total 68608K, used 1163K [0x0000000080000000, 0x0000000084300000, 0x00000000d5580000)
+  object space 68608K, 1% used [0x0000000080000000,0x0000000080122e70,0x0000000084300000)
+ Metaspace       used 12406K, committed 12864K, reserved 1114112K
+  class space    used 1322K, committed 1536K, reserved 1048576K
+
+Card table byte_map: [0x0000028a4b730000,0x0000028a4bb40000] _byte_map_base: 0x0000028a4b330000
+
+Marking Bits: (ParMarkBitMap*) 0x00007ffaa9513450
+ Begin Bits: [0x0000028a5e240000, 0x0000028a60240000)
+ End Bits:   [0x0000028a60240000, 0x0000028a62240000)
+
+Polling page: 0x0000028a49bd0000
+
+Metaspace:
+
+Usage:
+  Non-class:     10.82 MB used.
+      Class:      1.29 MB used.
+       Both:     12.12 MB used.
+
+Virtual space:
+  Non-class space:       64.00 MB reserved,      11.06 MB ( 17%) committed,  1 nodes.
+      Class space:        1.00 GB reserved,       1.50 MB ( <1%) committed,  1 nodes.
+             Both:        1.06 GB reserved,      12.56 MB (  1%) committed. 
+
+Chunk freelists:
+   Non-Class:  4.61 MB
+       Class:  14.52 MB
+        Both:  19.12 MB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1.00 GB
+Initial GC threshold: 21.00 MB
+Current GC threshold: 21.00 MB
+CDS: on
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+ - use_allocation_guard: 0.
+
+
+Internal statistics:
+
+num_allocs_failed_limit: 0.
+num_arena_births: 324.
+num_arena_deaths: 0.
+num_vsnodes_births: 2.
+num_vsnodes_deaths: 0.
+num_space_committed: 201.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 0.
+num_chunks_taken_from_freelist: 732.
+num_chunk_merges: 0.
+num_chunk_splits: 467.
+num_chunks_enlarged: 301.
+num_inconsistent_stats: 0.
+
+CodeHeap 'non-profiled nmethods': size=120000Kb used=906Kb max_used=906Kb free=119093Kb
+ bounds [0x0000028a56a60000, 0x0000028a56cd0000, 0x0000028a5df90000]
+CodeHeap 'profiled nmethods': size=120000Kb used=4076Kb max_used=4076Kb free=115924Kb
+ bounds [0x0000028a4ef90000, 0x0000028a4f390000, 0x0000028a564c0000]
+CodeHeap 'non-nmethods': size=5760Kb used=1245Kb max_used=1260Kb free=4515Kb
+ bounds [0x0000028a564c0000, 0x0000028a56730000, 0x0000028a56a60000]
+CodeCache: size=245760Kb, used=6227Kb, max_used=6242Kb, free=239532Kb
+ total_blobs=2674, nmethods=2161, adapters=419, full_count=0
+Compilation: enabled, stopped_count=0, restarted_count=0
+
+Compilation events (20 events):
+Event: 2.147 Thread 0x0000028a4bd27b70 2155       3       org.eclipse.osgi.internal.loader.BundleLoader::isTriggerSet (8 bytes)
+Event: 2.147 Thread 0x0000028a4bd27b70 nmethod 2155 0x0000028a4f380a90 code [0x0000028a4f380c40, 0x0000028a4f380e10]
+Event: 2.147 Thread 0x0000028a4bd27b70 2156   !   3       org.eclipse.osgi.storage.bundlefile.CloseableBundleFile::decrementReference (58 bytes)
+Event: 2.148 Thread 0x0000028a4bd27b70 nmethod 2156 0x0000028a4f380f10 code [0x0000028a4f3811c0, 0x0000028a4f381eb8]
+Event: 2.150 Thread 0x0000028a4bd27b70 2157   !   3       org.eclipse.osgi.storage.bundlefile.CloseableBundleFile::incrementReference (38 bytes)
+Event: 2.150 Thread 0x0000028a4bd27b70 nmethod 2157 0x0000028a4f382410 code [0x0000028a4f382660, 0x0000028a4f382fb0]
+Event: 2.152 Thread 0x0000028a4bd27b70 2158   !   3       org.eclipse.osgi.internal.loader.ModuleClassLoader::publicGetPackage (18 bytes)
+Event: 2.153 Thread 0x0000028a4bd27b70 nmethod 2158 0x0000028a4f383290 code [0x0000028a4f383440, 0x0000028a4f3836f8]
+Event: 2.153 Thread 0x0000028a4bd27b70 2159   !   3       org.eclipse.osgi.internal.weaving.WeavingHookConfigurator::processClass (249 bytes)
+Event: 2.155 Thread 0x0000028a4bd27b70 nmethod 2159 0x0000028a4f383810 code [0x0000028a4f383be0, 0x0000028a4f3859a0]
+Event: 2.155 Thread 0x0000028a4bd27b70 2160       3       org.eclipse.osgi.internal.weaving.WeavingHookConfigurator::getRegistry (8 bytes)
+Event: 2.155 Thread 0x0000028a4bd27b70 nmethod 2160 0x0000028a4f386790 code [0x0000028a4f386940, 0x0000028a4f386ba8]
+Event: 2.155 Thread 0x0000028a4bd27b70 2161       3       org.eclipse.osgi.internal.weaving.WovenClassImpl::<init> (86 bytes)
+Event: 2.155 Thread 0x0000028a4bd27b70 nmethod 2161 0x0000028a4f386d10 code [0x0000028a4f386f00, 0x0000028a4f3875e0]
+Event: 2.156 Thread 0x0000028a4bd27b70 2162       3       org.eclipse.osgi.internal.weaving.DynamicImportList::<init> (22 bytes)
+Event: 2.156 Thread 0x0000028a4bd27b70 nmethod 2162 0x0000028a4f387910 code [0x0000028a4f387ae0, 0x0000028a4f387df0]
+Event: 2.156 Thread 0x0000028a4bd27b70 2163   !   3       org.eclipse.osgi.internal.weaving.WovenClassImpl::callHooks (410 bytes)
+Event: 2.157 Thread 0x0000028a4bd27b70 nmethod 2163 0x0000028a4f387f90 code [0x0000028a4f388340, 0x0000028a4f389c48]
+Event: 2.157 Thread 0x0000028a4bd27b70 2164       3       org.eclipse.osgi.internal.weaving.WeavingHookConfigurator::recordClassDefine (65 bytes)
+Event: 2.158 Thread 0x0000028a4bd27b70 nmethod 2164 0x0000028a4f38a510 code [0x0000028a4f38a720, 0x0000028a4f38ae18]
+
+GC Heap History (4 events):
+Event: 0.902 GC heap before
+{Heap before GC invocations=1 (full 0):
+ PSYoungGen      total 29696K, used 25600K [0x00000000d5580000, 0x00000000d7680000, 0x0000000100000000)
+  eden space 25600K, 100% used [0x00000000d5580000,0x00000000d6e80000,0x00000000d6e80000)
+  from space 4096K, 0% used [0x00000000d7280000,0x00000000d7280000,0x00000000d7680000)
+  to   space 4096K, 0% used [0x00000000d6e80000,0x00000000d6e80000,0x00000000d7280000)
+ ParOldGen       total 68608K, used 0K [0x0000000080000000, 0x0000000084300000, 0x00000000d5580000)
+  object space 68608K, 0% used [0x0000000080000000,0x0000000080000000,0x0000000084300000)
+ Metaspace       used 4349K, committed 4608K, reserved 1114112K
+  class space    used 474K, committed 576K, reserved 1048576K
+}
+Event: 0.909 GC heap after
+{Heap after GC invocations=1 (full 0):
+ PSYoungGen      total 29696K, used 3255K [0x00000000d5580000, 0x00000000d7680000, 0x0000000100000000)
+  eden space 25600K, 0% used [0x00000000d5580000,0x00000000d5580000,0x00000000d6e80000)
+  from space 4096K, 79% used [0x00000000d6e80000,0x00000000d71ade88,0x00000000d7280000)
+  to   space 4096K, 0% used [0x00000000d7280000,0x00000000d7280000,0x00000000d7680000)
+ ParOldGen       total 68608K, used 16K [0x0000000080000000, 0x0000000084300000, 0x00000000d5580000)
+  object space 68608K, 0% used [0x0000000080000000,0x0000000080004000,0x0000000084300000)
+ Metaspace       used 4349K, committed 4608K, reserved 1114112K
+  class space    used 474K, committed 576K, reserved 1048576K
+}
+Event: 1.654 GC heap before
+{Heap before GC invocations=2 (full 0):
+ PSYoungGen      total 29696K, used 28855K [0x00000000d5580000, 0x00000000d7680000, 0x0000000100000000)
+  eden space 25600K, 100% used [0x00000000d5580000,0x00000000d6e80000,0x00000000d6e80000)
+  from space 4096K, 79% used [0x00000000d6e80000,0x00000000d71ade88,0x00000000d7280000)
+  to   space 4096K, 0% used [0x00000000d7280000,0x00000000d7280000,0x00000000d7680000)
+ ParOldGen       total 68608K, used 16K [0x0000000080000000, 0x0000000084300000, 0x00000000d5580000)
+  object space 68608K, 0% used [0x0000000080000000,0x0000000080004000,0x0000000084300000)
+ Metaspace       used 8174K, committed 8512K, reserved 1114112K
+  class space    used 868K, committed 1024K, reserved 1048576K
+}
+Event: 1.659 GC heap after
+{Heap after GC invocations=2 (full 0):
+ PSYoungGen      total 29696K, used 4075K [0x00000000d5580000, 0x00000000d7680000, 0x0000000100000000)
+  eden space 25600K, 0% used [0x00000000d5580000,0x00000000d5580000,0x00000000d6e80000)
+  from space 4096K, 99% used [0x00000000d7280000,0x00000000d767aff8,0x00000000d7680000)
+  to   space 4096K, 0% used [0x00000000d6e80000,0x00000000d6e80000,0x00000000d7280000)
+ ParOldGen       total 68608K, used 1163K [0x0000000080000000, 0x0000000084300000, 0x00000000d5580000)
+  object space 68608K, 1% used [0x0000000080000000,0x0000000080122e70,0x0000000084300000)
+ Metaspace       used 8174K, committed 8512K, reserved 1114112K
+  class space    used 868K, committed 1024K, reserved 1048576K
+}
+
+Dll operation events (9 events):
+Event: 0.013 Loaded shared library c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\java.dll
+Event: 0.086 Loaded shared library c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\zip.dll
+Event: 0.112 Loaded shared library C:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\instrument.dll
+Event: 0.118 Loaded shared library C:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\net.dll
+Event: 0.121 Loaded shared library C:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\nio.dll
+Event: 0.126 Loaded shared library C:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\zip.dll
+Event: 0.149 Loaded shared library C:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\jimage.dll
+Event: 0.228 Loaded shared library c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\verify.dll
+Event: 1.630 Loaded shared library C:\Users\acer\AppData\Roaming\Code\User\globalStorage\redhat.java\1.54.0\config_ss_win\org.eclipse.equinox.launcher\org.eclipse.equinox.launcher.win32.win32.x86_64_1.3.0.v20260203-2149\eclipse_11919.dll
+
+Deoptimization events (20 events):
+Event: 1.955 Thread 0x0000028a68df23e0 Uncommon trap: trap_request=0xffffffde fr.pc=0x0000028a56b2e220 relative=0x0000000000000380
+Event: 1.955 Thread 0x0000028a68df23e0 Uncommon trap: reason=class_check action=maybe_recompile pc=0x0000028a56b2e220 method=java.io.DataInputStream.readUnsignedByte()I @ 4 c2
+Event: 1.955 Thread 0x0000028a68df23e0 DEOPT PACKING pc=0x0000028a56b2e220 sp=0x000000e44dbfb840
+Event: 1.955 Thread 0x0000028a68df23e0 DEOPT UNPACKING pc=0x0000028a56513aa2 sp=0x000000e44dbfb788 mode 2
+Event: 2.087 Thread 0x0000028a68df23e0 Uncommon trap: trap_request=0xffffffc6 fr.pc=0x0000028a56b3d21c relative=0x000000000000045c
+Event: 2.087 Thread 0x0000028a68df23e0 Uncommon trap: reason=bimorphic_or_optimized_type_check action=maybe_recompile pc=0x0000028a56b3d21c method=java.io.DataInputStream.readUnsignedByte()I @ 4 c2
+Event: 2.087 Thread 0x0000028a68df23e0 DEOPT PACKING pc=0x0000028a56b3d21c sp=0x000000e44dbf87b0
+Event: 2.087 Thread 0x0000028a68df23e0 DEOPT UNPACKING pc=0x0000028a56513aa2 sp=0x000000e44dbf86f8 mode 2
+Event: 2.087 Thread 0x0000028a68df23e0 Uncommon trap: trap_request=0xffffffc6 fr.pc=0x0000028a56b3d21c relative=0x000000000000045c
+Event: 2.087 Thread 0x0000028a68df23e0 Uncommon trap: reason=bimorphic_or_optimized_type_check action=maybe_recompile pc=0x0000028a56b3d21c method=java.io.DataInputStream.readUnsignedByte()I @ 4 c2
+Event: 2.087 Thread 0x0000028a68df23e0 DEOPT PACKING pc=0x0000028a56b3d21c sp=0x000000e44dbf8720
+Event: 2.087 Thread 0x0000028a68df23e0 DEOPT UNPACKING pc=0x0000028a56513aa2 sp=0x000000e44dbf8668 mode 2
+Event: 2.087 Thread 0x0000028a68df23e0 Uncommon trap: trap_request=0xffffffc6 fr.pc=0x0000028a56b3d21c relative=0x000000000000045c
+Event: 2.087 Thread 0x0000028a68df23e0 Uncommon trap: reason=bimorphic_or_optimized_type_check action=maybe_recompile pc=0x0000028a56b3d21c method=java.io.DataInputStream.readUnsignedByte()I @ 4 c2
+Event: 2.087 Thread 0x0000028a68df23e0 DEOPT PACKING pc=0x0000028a56b3d21c sp=0x000000e44dbf8720
+Event: 2.087 Thread 0x0000028a68df23e0 DEOPT UNPACKING pc=0x0000028a56513aa2 sp=0x000000e44dbf8668 mode 2
+Event: 2.087 Thread 0x0000028a68df23e0 Uncommon trap: trap_request=0xffffffc6 fr.pc=0x0000028a56b3d21c relative=0x000000000000045c
+Event: 2.087 Thread 0x0000028a68df23e0 Uncommon trap: reason=bimorphic_or_optimized_type_check action=maybe_recompile pc=0x0000028a56b3d21c method=java.io.DataInputStream.readUnsignedByte()I @ 4 c2
+Event: 2.087 Thread 0x0000028a68df23e0 DEOPT PACKING pc=0x0000028a56b3d21c sp=0x000000e44dbf8720
+Event: 2.087 Thread 0x0000028a68df23e0 DEOPT UNPACKING pc=0x0000028a56513aa2 sp=0x000000e44dbf8668 mode 2
+
+Classes loaded (20 events):
+Event: 2.006 Loading class java/util/Comparators$NaturalOrderComparator
+Event: 2.007 Loading class java/util/Comparators$NaturalOrderComparator done
+Event: 2.007 Loading class java/util/Collections$ReverseComparator2
+Event: 2.007 Loading class java/util/Collections$ReverseComparator2 done
+Event: 2.088 Loading class sun/util/calendar/ZoneInfoFile$Checksum
+Event: 2.088 Loading class sun/util/calendar/ZoneInfoFile$Checksum done
+Event: 2.088 Loading class java/time/zone/ZoneRulesProvider
+Event: 2.089 Loading class java/time/zone/ZoneRulesProvider done
+Event: 2.089 Loading class java/time/zone/ZoneRulesProvider$1
+Event: 2.089 Loading class java/time/zone/ZoneRulesProvider$1 done
+Event: 2.089 Loading class java/time/zone/TzdbZoneRulesProvider
+Event: 2.089 Loading class java/time/zone/TzdbZoneRulesProvider done
+Event: 2.092 Loading class java/time/zone/Ser
+Event: 2.092 Loading class java/io/Externalizable
+Event: 2.092 Loading class java/io/Externalizable done
+Event: 2.092 Loading class java/time/zone/Ser done
+Event: 2.095 Loading class java/util/Formatter$FixedString
+Event: 2.095 Loading class java/util/Formatter$FixedString done
+Event: 2.116 Loading class java/util/concurrent/TimeoutException
+Event: 2.116 Loading class java/util/concurrent/TimeoutException done
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (20 events):
+Event: 0.965 Thread 0x0000028a4bd8d810 Implicit null exception at 0x0000028a56abe31a to 0x0000028a56abe520
+Event: 0.966 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/NoSuchMethodError'{0x00000000d56e9478}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000d56e9478) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 773]
+Event: 0.967 Thread 0x0000028a4bd8d810 Implicit null exception at 0x0000028a56ac2d9a to 0x0000028a56ac2fa4
+Event: 0.967 Thread 0x0000028a4bd8d810 Implicit null exception at 0x0000028a56abc93d to 0x0000028a56abc9c1
+Event: 1.063 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/NoSuchMethodError'{0x00000000d59ac538}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000d59ac538) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 773]
+Event: 1.306 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/NoSuchMethodError'{0x00000000d62c9280}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeVirtual(java.lang.Object, java.lang.Object)'> (0x00000000d62c9280) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 773]
+Event: 1.344 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/NoSuchMethodError'{0x00000000d643d408}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000d643d408) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 773]
+Event: 1.346 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/IncompatibleClassChangeError'{0x00000000d6445df8}: Found class java.lang.Object, but interface was expected> (0x00000000d6445df8) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 840]
+Event: 1.347 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/NoSuchMethodError'{0x00000000d644c3c8}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, java.lang.Object)'> (0x00000000d644c3c8) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 773]
+Event: 1.348 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/NoSuchMethodError'{0x00000000d6455620}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, java.lang.Object)'> (0x00000000d6455620) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 773]
+Event: 1.400 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/NoSuchMethodError'{0x00000000d669d558}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, int, java.lang.Object)'> (0x00000000d669d558) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 773]
+Event: 1.439 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/ClassNotFoundException'{0x00000000d68b4fb0}: sun/net/www/protocol/plurl/Handler> (0x00000000d68b4fb0) 
+thrown [s\src\hotspot\share\classfile\systemDictionary.cpp, line 312]
+Event: 1.439 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/ClassNotFoundException'{0x00000000d68b5e30}: sun/net/www/protocol/plurl/Handler> (0x00000000d68b5e30) 
+thrown [s\src\hotspot\share\classfile\systemDictionary.cpp, line 312]
+Event: 1.623 Thread 0x0000028a4bd8d810 Exception <a 'java/lang/UnsatisfiedLinkError'{0x00000000d6d06b20}: 'void org.eclipse.equinox.launcher.JNIBridge._update_splash()'> (0x00000000d6d06b20) 
+thrown [s\src\hotspot\share\prims\nativeLookup.cpp, line 415]
+Event: 1.704 Thread 0x0000028a68df23e0 Exception <a 'java/lang/NullPointerException'{0x00000000d5803810}> (0x00000000d5803810) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 1372]
+Event: 1.704 Thread 0x0000028a68df23e0 Exception <a 'java/lang/NullPointerException'{0x00000000d5803af0}> (0x00000000d5803af0) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 1372]
+Event: 1.867 Thread 0x0000028a68df23e0 Exception <a 'java/lang/NoSuchMethodError'{0x00000000d60fbcd8}: 'long java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object)'> (0x00000000d60fbcd8) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 773]
+Event: 1.942 Thread 0x0000028a68df23e0 Exception <a 'java/io/FileNotFoundException'{0x00000000d62c0948}> (0x00000000d62c0948) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 520]
+Event: 2.054 Thread 0x0000028a68df23e0 Exception <a 'java/lang/NoSuchMethodError'{0x00000000d65e2d00}: 'java.lang.Object java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object, long, java.lang.Object)'> (0x00000000d65e2d00) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 773]
+Event: 2.117 Thread 0x0000028a68df23e0 Exception <a 'java/lang/NoSuchMethodError'{0x00000000d696a4c8}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeInterface(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000d696a4c8) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 773]
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (20 events):
+Event: 0.873 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 0.873 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 0.902 Executing safepoint VM operation: ParallelGCFailedAllocation (Allocation Failure)
+Event: 0.909 Executing safepoint VM operation: ParallelGCFailedAllocation (Allocation Failure) done
+Event: 1.371 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.371 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.387 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.387 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.423 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.423 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.435 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.435 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.508 Executing safepoint VM operation: ICBufferFull
+Event: 1.508 Executing safepoint VM operation: ICBufferFull done
+Event: 1.654 Executing safepoint VM operation: ParallelGCFailedAllocation (Allocation Failure)
+Event: 1.659 Executing safepoint VM operation: ParallelGCFailedAllocation (Allocation Failure) done
+Event: 1.792 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.792 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 2.088 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 2.088 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (20 events):
+Event: 0.043 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a4bcfe790
+Event: 0.043 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a4bd12490
+Event: 0.043 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a4bd133d0
+Event: 0.043 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a4bd14080
+Event: 0.043 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a4bd16e70
+Event: 0.043 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a4bd21c90
+Event: 0.043 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a4bd27b70
+Event: 0.100 Thread 0x0000028a4bd27b70 Thread added: 0x0000028a681cf2f0
+Event: 0.114 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a681e9170
+Event: 0.375 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a683ea9f0
+Event: 0.490 Thread 0x0000028a4bd27b70 Thread added: 0x0000028a6852d5f0
+Event: 1.035 Thread 0x0000028a6852d5f0 Thread exited: 0x0000028a6852d5f0
+Event: 1.116 Thread 0x0000028a681cf2f0 Thread added: 0x0000028a68c37760
+Event: 1.359 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a68dc83f0
+Event: 1.617 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a68df1aa0
+Event: 1.622 Thread 0x0000028a4bd8d810 Thread added: 0x0000028a68df23e0
+Event: 1.778 Thread 0x0000028a68df23e0 Thread added: 0x0000028a689688e0
+Event: 1.822 Thread 0x0000028a68c37760 Thread exited: 0x0000028a68c37760
+Event: 1.875 Thread 0x0000028a4bd27b70 Thread added: 0x0000028a68bd5a40
+Event: 2.126 Thread 0x0000028a68df23e0 Thread added: 0x0000028a68ef5430
+
+
+Dynamic libraries:
+0x00007ff7022b0000 - 0x00007ff7022be000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\java.exe
+0x00007ffb63300000 - 0x00007ffb63567000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007ffb62950000 - 0x00007ffb62a19000 	C:\Windows\System32\KERNEL32.DLL
+0x00007ffb5fea0000 - 0x00007ffb60297000 	C:\Windows\System32\KERNELBASE.dll
+0x00007ffb60db0000 - 0x00007ffb60efb000 	C:\Windows\System32\ucrtbase.dll
+0x00007ffb48c40000 - 0x00007ffb48c5e000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\VCRUNTIME140.dll
+0x00007ffb489b0000 - 0x00007ffb489c8000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\jli.dll
+0x00007ffb61180000 - 0x00007ffb61346000 	C:\Windows\System32\USER32.dll
+0x00007ffb41920000 - 0x00007ffb41bb2000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8457_none_3e0b2faee331e92d\COMCTL32.dll
+0x00007ffb60330000 - 0x00007ffb60357000 	C:\Windows\System32\win32u.dll
+0x00007ffb62fc0000 - 0x00007ffb63069000 	C:\Windows\System32\msvcrt.dll
+0x00007ffb62ab0000 - 0x00007ffb62adb000 	C:\Windows\System32\GDI32.dll
+0x00007ffb60360000 - 0x00007ffb6048c000 	C:\Windows\System32\gdi32full.dll
+0x00007ffb60490000 - 0x00007ffb60533000 	C:\Windows\System32\msvcp_win.dll
+0x00007ffb62ec0000 - 0x00007ffb62ef2000 	C:\Windows\System32\IMM32.DLL
+0x00007ffb541f0000 - 0x00007ffb541fc000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\vcruntime140_1.dll
+0x00007ffaf40f0000 - 0x00007ffaf417d000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\msvcp140.dll
+0x00007ffaa8850000 - 0x00007ffaa95f1000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\server\jvm.dll
+0x00007ffb62f00000 - 0x00007ffb62fb6000 	C:\Windows\System32\ADVAPI32.dll
+0x00007ffb620f0000 - 0x00007ffb62197000 	C:\Windows\System32\sechost.dll
+0x00007ffb62d70000 - 0x00007ffb62e88000 	C:\Windows\System32\RPCRT4.dll
+0x00007ffb62a20000 - 0x00007ffb62aa0000 	C:\Windows\System32\WS2_32.dll
+0x00007ffb5fb90000 - 0x00007ffb5fbee000 	C:\Windows\SYSTEM32\POWRPROF.dll
+0x00007ffb42680000 - 0x00007ffb4268b000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007ffb54680000 - 0x00007ffb546b6000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007ffb5fb70000 - 0x00007ffb5fb84000 	C:\Windows\SYSTEM32\UMPDC.dll
+0x00007ffb5eac0000 - 0x00007ffb5eadb000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x00007ffb4dea0000 - 0x00007ffb4deaa000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\jimage.dll
+0x00007ffb5db80000 - 0x00007ffb5ddc2000 	C:\Windows\SYSTEM32\DBGHELP.DLL
+0x00007ffb614f0000 - 0x00007ffb61873000 	C:\Windows\System32\combase.dll
+0x00007ffb61890000 - 0x00007ffb61969000 	C:\Windows\System32\OLEAUT32.dll
+0x00007ffb3eed0000 - 0x00007ffb3ef0b000 	C:\Windows\SYSTEM32\dbgcore.DLL
+0x00007ffb5fd30000 - 0x00007ffb5fdd8000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007ffb4c4a0000 - 0x00007ffb4c4af000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\instrument.dll
+0x00007ffb3c670000 - 0x00007ffb3c690000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\java.dll
+0x00007ffb61970000 - 0x00007ffb620de000 	C:\Windows\System32\SHELL32.dll
+0x00007ffb60540000 - 0x00007ffb60dac000 	C:\Windows\System32\windows.storage.dll
+0x00007ffb621a0000 - 0x00007ffb62296000 	C:\Windows\System32\SHCORE.dll
+0x00007ffb61080000 - 0x00007ffb610e6000 	C:\Windows\System32\shlwapi.dll
+0x00007ffb5fc50000 - 0x00007ffb5fc79000 	C:\Windows\SYSTEM32\profapi.dll
+0x00007ffb3c650000 - 0x00007ffb3c668000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\zip.dll
+0x00007ffb4a810000 - 0x00007ffb4a820000 	C:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\net.dll
+0x00007ffb56e10000 - 0x00007ffb56f39000 	C:\Windows\SYSTEM32\WINHTTP.dll
+0x00007ffb5f030000 - 0x00007ffb5f09c000 	C:\Windows\system32\mswsock.dll
+0x00007ffb3c630000 - 0x00007ffb3c646000 	C:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\nio.dll
+0x00007ffb48dc0000 - 0x00007ffb48dd0000 	c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\verify.dll
+0x00007ffb4e840000 - 0x00007ffb4e885000 	C:\Users\acer\AppData\Roaming\Code\User\globalStorage\redhat.java\1.54.0\config_ss_win\org.eclipse.equinox.launcher\org.eclipse.equinox.launcher.win32.win32.x86_64_1.3.0.v20260203-2149\eclipse_11919.dll
+0x00007ffb61350000 - 0x00007ffb614e7000 	C:\Windows\System32\ole32.dll
+
+JVMTI agents:
+c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\lombok\lombok-1.18.39-4050.jar path:c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\instrument.dll, loaded, initialized, instrumentlib options:none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8457_none_3e0b2faee331e92d;c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\jre\21.0.10-win32-x86_64\bin\server;C:\Users\acer\AppData\Roaming\Code\User\globalStorage\redhat.java\1.54.0\config_ss_win\org.eclipse.equinox.launcher\org.eclipse.equinox.launcher.win32.win32.x86_64_1.3.0.v20260203-2149
+
+VM Arguments:
+jvm_args: --add-modules=ALL-SYSTEM --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/sun.nio.fs=ALL-UNNAMED -Declipse.application=org.eclipse.jdt.ls.core.id1 -Dosgi.bundles.defaultStartLevel=4 -Declipse.product=org.eclipse.jdt.ls.core.product -Djava.import.generatesMetadataFilesAtProjectRoot=false -DDetectVMInstallationsJob.disabled=true -Dfile.encoding=utf8 -XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx2G -Xms100m -Xlog:disable -javaagent:c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\lombok\lombok-1.18.39-4050.jar 
+java_command: c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\server\plugins\org.eclipse.equinox.launcher_1.7.100.v20251111-0406.jar -configuration c:\Users\acer\AppData\Roaming\Code\User\globalStorage\redhat.java\1.54.0\config_ss_win -data c:\Users\acer\AppData\Roaming\Code\User\workspaceStorage\3a7fb9dffcb7d6f61749801a2e61fa6d\redhat.java\ss_ws --pipe=\\.\pipe\lsp-5396383e59687aa5f2be41d4feace630-sock
+java_class_path (initial): c:\Users\acer\.vscode\extensions\redhat.java-1.54.0-win32-x64\server\plugins\org.eclipse.equinox.launcher_1.7.100.v20251111-0406.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+    uintx AdaptiveSizePolicyWeight                 = 90                                        {product} {command line}
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+    uintx GCTimeRatio                              = 4                                         {product} {command line}
+   size_t InitialHeapSize                          = 104857600                                 {product} {command line}
+   size_t MaxHeapSize                              = 2147483648                                {product} {command line}
+   size_t MaxNewSize                               = 715653120                                 {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 524288                                    {product} {ergonomic}
+   size_t MinHeapSize                              = 104857600                                 {product} {command line}
+   size_t NewSize                                  = 34603008                                  {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5839372                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909434                              {pd product} {ergonomic}
+   size_t OldSize                                  = 70254592                                  {product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909434                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 2147483648                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+     bool UseParallelGC                            = true                                      {product} {command line}
+
+Logging:
+Log output configuration:
+ #0: stdout all=off uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+JAVA_VERSION="21.0.10" 
+MODULES="java.base java.compiler java.datatransfer java.xml java.prefs java.desktop java.instrument java.logging java.management java.security.sasl java.naming java.rmi java.management.rmi java.net.http java.scripting java.security.jgss java.transaction.xa java.sql java.sql.rowset java.xml.crypto java.se java.smartcardio jdk.accessibility jdk.internal.jvmstat jdk.attach jdk.charsets jdk.internal.opt jdk.zipfs jdk.compiler jdk.crypto.ec jdk.crypto.cryptoki jdk.crypto.mscapi jdk.dynalink jdk.internal.ed jdk.editpad jdk.hotspot.agent jdk.httpserver jdk.internal.le jdk.internal.vm.ci jdk.internal.vm.compiler jdk.internal.vm.compiler.management jdk.jartool jdk.javadoc jdk.jcmd jdk.management jdk.management.agent jdk.jconsole jdk.jdeps jdk.jdwp.agent jdk.jdi jdk.jfr jdk.jshell jdk.jsobject jdk.jstatd jdk.localedata jdk.management.jfr jdk.naming.dns jdk.naming.rmi jdk.net jdk.nio.mapmode jdk.random jdk.sctp jdk.security.auth jdk.security.jgss jdk.unsupported jdk.unsupported.desktop jdk.xml.dom" 
+
+Environment Variables:
+PATH=C:\Users\acer\AppData\Local\Programs\Microsoft VS Code;C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Java\jdk-17.0.18\bin;C:\Program Files\Java\jdk-21.0.11\bin;C:\Program Files\nodejs\;C:\Program Files\Python311;C:\Users\acer\AppData\Roaming\Python\Python311\Scripts;C:\Program Files\Git\cmd;C:\Users\acer\AppData\Local\Programs\Python\Launcher\;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Users\acer\AppData\Local\Microsoft\WindowsApps;C:\Users\acer\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.2\bin;C:\Users\acer\AppData\Roaming\npm;C:\Program Files\Java\jdk-21.0.11\bin;C:\Program Files\Python311;C:\Users\acer\AppData\Local\Python\bin;C:\Users\acer\AppData\Roaming\Python\Python311\Scripts;
+USERNAME=acer
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 190 Stepping 0, GenuineIntel
+TMP=C:\Users\acer\AppData\Local\Temp
+TEMP=C:\Users\acer\AppData\Local\Temp
+
+
+
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.8328)
+OS uptime: 0 days 0:26 hours
+Hyper-V role detected
+
+CPU: total 8 (initial active 8) (8 cores per cpu, 1 threads per core) family 6 model 190 stepping 0 microcode 0x11, cx8, cmov, fxsr, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, serialize, rdtscp, rdpid, fsrm, f16c, cet_ibt, cet_ss
+Processor Information for processor 0
+  Max Mhz: 1800, Current Mhz: 1800, Mhz Limit: 1800
+Processor Information for processor 1
+  Max Mhz: 1800, Current Mhz: 1800, Mhz Limit: 1800
+Processor Information for processor 2
+  Max Mhz: 1800, Current Mhz: 1500, Mhz Limit: 1800
+Processor Information for processor 3
+  Max Mhz: 1800, Current Mhz: 1800, Mhz Limit: 1800
+Processor Information for processor 4
+  Max Mhz: 1800, Current Mhz: 1500, Mhz Limit: 1800
+Processor Information for processor 5
+  Max Mhz: 1800, Current Mhz: 1800, Mhz Limit: 1800
+Processor Information for processor 6
+  Max Mhz: 1800, Current Mhz: 1500, Mhz Limit: 1800
+Processor Information for processor 7
+  Max Mhz: 1800, Current Mhz: 1500, Mhz Limit: 1800
+
+Memory: 4k page, system-wide physical 7931M (1614M free)
+TotalPageFile size 11805M (AvailPageFile size 1026M)
+current process WorkingSet (physical memory assigned to process): 107M, peak: 107M
+current process commit charge ("private bytes"): 250M, peak: 250M
+
+vm_info: OpenJDK 64-Bit Server VM (21.0.10+7-LTS) for windows-amd64 JRE (21.0.10+7-LTS), built on 2026-01-20T00:00:00Z by "admin" with MS VC++ 17.12 (VS2022)
+
+END.
